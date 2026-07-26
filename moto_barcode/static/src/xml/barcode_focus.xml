@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="moto_barcode.FocusedBarcodeField" owl="1">
+        <div class="d-flex align-items-center w-100">
+            <t t-if="!props.readonly">
+                <button type="button" 
+                        t-att-class="state.isScannerActive ? 'btn btn-success me-2' : 'btn btn-outline-secondary me-2'"
+                        t-on-click="toggleScanner"
+                        style="width: 45px; flex-shrink: 0;"
+                        title="Modo Pistola Activo/Inactivo">
+                    <i class="fa fa-barcode"></i>
+                </button>
+            </t>
+            <input t-if="!props.readonly"
+                   t-ref="input"
+                   class="o_input form-control text-primary"
+                   t-attf-style="font-size: 1.2em; font-weight: bold; transition: all 0.2s; #{state.isScannerActive ? 'background: #eef; border: 2px solid #28a745; box-shadow: 0 0 5px rgba(40,167,69,0.5);' : 'background: #fff;'}"
+                   t-att-value="props.record.data[props.name]"
+                   t-on-change="onChange"
+                   autocomplete="off"
+                   placeholder="Lector habilitado (Oprima enter si teclea manual)"/>
+            <span t-if="props.readonly" t-esc="props.value"/>
+        </div>
+    </t>
+</templates>

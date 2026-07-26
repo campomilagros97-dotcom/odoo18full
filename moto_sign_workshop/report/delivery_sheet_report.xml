@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_workshop_delivery" model="ir.actions.report">
+        <field name="name">Hoja de Entrega de Moto</field>
+        <field name="model">workshop.service.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">moto_sign_workshop.report_delivery_sheet</field>
+        <field name="report_file">moto_sign_workshop.report_delivery_sheet</field>
+        <field name="print_report_name">'Hoja de Entrega - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="workshop_service_order.model_workshop_service_order"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_delivery_sheet">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <t t-foreach="docs" t-as="doc">
+                    <div class="page" style="font-family: 'Helvetica', 'Arial', sans-serif; color: #333;">
+                        <div class="row mb-4">
+                            <div class="col-12 text-center" style="border-bottom: 3px solid #0056b3; padding-bottom: 10px;">
+                                <h2 style="color: #0056b3; margin: 0;">HOJA DE ENTREGA DE VEHÍCULO</h2>
+                                <p style="margin: 0; font-weight: bold;">Referencia: <t t-esc="doc.name"/></p>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-6">
+                                <h4><strong>DATOS DEL CLIENTE</strong></h4>
+                                <p><strong>Nombre:</strong> <t t-esc="doc.partner_id.name"/></p>
+                                <p t-if="doc.partner_id.vat"><strong>Cédula / RIF:</strong> <t t-esc="doc.partner_id.vat"/></p>
+                                <p t-if="doc.partner_id.email"><strong>Email:</strong> <t t-esc="doc.partner_id.email"/></p>
+                            </div>
+                            <div class="col-6">
+                                <h4><strong>DATOS DEL VEHÍCULO</strong></h4>
+                                <p><strong>Vehículo:</strong> <t t-esc="doc.vehicle_id.display_name"/></p>
+                                <p class="mb-1"><strong>Placa:</strong> <t t-esc="doc.vehicle_id.plate or 'N/A'"/></p>
+                            </div>
+                        </div>
+
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <h4 style="border-bottom: 1px solid #ccc; padding-bottom: 5px;">DETALLES DEL SERVICIO</h4>
+                                <table class="table table-sm table-striped mt-2">
+                                    <thead>
+                                        <tr>
+                                            <th>Descripción de Tareas Realizadas</th>
+                                            <th class="text-center">Estado</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr t-foreach="doc.task_ids" t-as="task">
+                                            <td><t t-esc="task.description"/></td>
+                                            <td class="text-center"><t t-esc="dict(task._fields['state'].selection).get(task.state)"/></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <div style="background: #f8f9fa; padding: 20px; border: 1px solid #dee2e6; border-radius: 10px;">
+                                    <h4 class="text-center">DECLARACIÓN DE CONFORMIDAD</h4>
+                                    <p class="text-justify" style="font-size: 0.95em; line-height: 1.6;">
+                                        Por la presente, el cliente arriba mencionado declara haber recibido el vehículo descrito en perfectas condiciones y a su entera satisfacción, 
+                                        certificando que los trabajos detallados han sido ejecutados correctamente. La firma adjunta representa la aceptación formal y el fin del proceso de servicio.
+                                    </p>
+                                    
+                                    <div class="text-center mt-4">
+                                        <t t-if="doc.signature_image">
+                                            <p style="margin-bottom: 2px; font-size: 0.8em; color: #666;">Firma Digital Capturada:</p>
+                                            <img t-att-src="image_data_uri(doc.signature_image)" 
+                                                 style="max-width: 380px; border: 1px solid #eee; background: white; padding: 10px;"/>
+                                            <p class="mt-2"><strong><t t-esc="doc.partner_id.name"/></strong></p>
+                                        </t>
+                                        <t t-else="">
+                                            <div style="height: 150px; border: 2px dashed #ccc; display: flex; align-items: center; justify-content: center;">
+                                                <p style="color: #999;">— PENDIENTE DE FIRMA —</p>
+                                            </div>
+                                        </t>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mt-5">
+                            <div class="col-12 text-center text-muted" style="font-size: 0.8em; border-top: 1px solid #ddd; padding-top: 10px;">
+                                <p>Este documento tiene validez legal como constancia de entrega. Documento generado por Andes Moto ERP.</p>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

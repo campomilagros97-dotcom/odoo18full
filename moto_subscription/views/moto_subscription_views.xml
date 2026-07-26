@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_moto_subscription_tree" model="ir.ui.view">
+        <field name="name">moto.subscription.tree</field>
+        <field name="model">moto.subscription</field>
+        <field name="arch" type="xml">
+            <list string="Suscripciones" decoration-danger="state == 'blocked'" decoration-warning="state == 'past_due'" decoration-muted="state == 'cancelled'">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="plan_id"/>
+                <field name="amount"/>
+                <field name="currency_id" optional="show"/>
+                <field name="interval"/>
+                <field name="next_invoice_date"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'active'"
+                       decoration-warning="state == 'past_due'"
+                       decoration-danger="state == 'blocked'"
+                       decoration-info="state == 'draft'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_moto_subscription_form" model="ir.ui.view">
+        <field name="name">moto.subscription.form</field>
+        <field name="model">moto.subscription</field>
+        <field name="arch" type="xml">
+            <form string="Suscripción SaaS">
+                <header>
+                    <button name="action_activate" string="Activar" type="object"
+                            class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_reactivate" string="Reactivar" type="object"
+                            class="oe_highlight" invisible="state not in ('blocked', 'cancelled')"/>
+                    <button name="action_block" string="Bloquear Manualmente" type="object"
+                            class="btn-danger" invisible="state not in ('active', 'past_due')" confirm="¿Seguro que deseas bloquear esta suscripción?"/>
+                    <button name="action_cancel" string="Cancelar Suscripción" type="object"
+                            class="btn-secondary" invisible="state in ('cancelled', 'draft')" confirm="¿Cancelar la suscripción permanentemente?"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,active,past_due,blocked"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_invoices" type="object"
+                                class="oe_stat_button" icon="fa-pencil-square-o">
+                            <field name="invoice_count" widget="statinfo" string="Facturas"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id" readonly="state != 'draft'"/>
+                            <field name="plan_id" readonly="state != 'draft'"/>
+                            <field name="amount" readonly="1"/>
+                            <field name="currency_id" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="interval" readonly="1"/>
+                            <field name="start_date" readonly="state != 'draft'"/>
+                            <field name="next_invoice_date"/>
+                            <field name="grace_days"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Historial de Facturas">
+                            <field name="invoice_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="invoice_date"/>
+                                    <field name="amount_total"/>
+                                    <field name="payment_state" widget="badge"
+                                           decoration-success="payment_state == 'paid'"
+                                           decoration-danger="payment_state == 'not_paid'"/>
+                                    <field name="state" widget="badge"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notas">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_moto_subscription" model="ir.actions.act_window">
+        <field name="name">Suscripciones</field>
+        <field name="res_model">moto.subscription</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

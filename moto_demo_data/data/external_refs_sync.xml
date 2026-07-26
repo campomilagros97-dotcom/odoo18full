@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Vincular Productos a Configuraciones de Moneda (Moto Multicurrency) -->
+        <record id="product_gn125_red" model="product.template">
+            <field name="reference_currency_id" ref="demo_rate_usd"/>
+        </record>
+        <record id="product_tire_pirelli_angel" model="product.template">
+            <field name="reference_currency_id" ref="demo_rate_usd"/>
+        </record>
+        <record id="product_oil_motul_5100" model="product.template">
+            <field name="reference_currency_id" ref="demo_rate_usd"/>
+        </record>
+        <record id="product_service_mantenimiento_full" model="product.template">
+            <field name="reference_currency_id" ref="demo_rate_usd"/>
+        </record>
+        <record id="product_service_cambio_aceite" model="product.template">
+            <field name="reference_currency_id" ref="demo_rate_usd"/>
+        </record>
+
+        <!-- Vincular Diarios a Monedas Base (res.currency) -->
+        <record id="journal_cash_vef" model="account.journal">
+            <field name="currency_id" ref="base.VES"/>
+        </record>
+        <record id="journal_cash_usd" model="account.journal">
+            <field name="currency_id" ref="base.USD"/>
+        </record>
+        <record id="journal_bank_national" model="account.journal">
+            <field name="currency_id" ref="base.VES"/>
+        </record>
+        <record id="journal_bank_zelle" model="account.journal">
+            <field name="currency_id" ref="base.USD"/>
+        </record>
+        <record id="journal_pos_terminal" model="account.journal">
+            <field name="currency_id" ref="base.VES"/>
+        </record>
+    </data>
+</odoo>

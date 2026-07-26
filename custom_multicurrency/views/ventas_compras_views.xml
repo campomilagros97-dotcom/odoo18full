@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- HERENCIA FORMULARIO DE VENTAS COMPATIBLE ODOO 18 -->
+    <record id="view_order_form_inherit_multicurrency" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.multicurrency</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/div[hasclass('oe_title')]" position="before">
+                <div class="o_row mb16">
+                    <span class="fw-bold me-2">Tasa Aplicada:</span>
+                    <field name="tipo_tasa_aplicada" widget="selection" class="oe_inline fw-bold text-primary"/>
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='price_unit']" position="after">
+                <field name="precio_equivalente_linea" string="Precio Eq. USD" readonly="1" force_save="1" class="fw-bold text-success"/>
+            </xpath>
+            <xpath expr="//group[hasclass('oe_subtotal_footer')]" position="after">
+                <div class="oe_subtotal_footer_separator oe_right mt16 p-3 bg-light border rounded text-end" style="width: 300px; float: right; clear: both;">
+                    <div class="mb-2"><span class="fw-bold text-muted me-2">Equivalente BCV:</span><h5 class="d-inline text-primary fw-bold"><field name="total_eq_usd" readonly="1"/> USD</h5></div>
+                    <div><span class="fw-bold text-muted me-2">Equivalente P2P:</span><h5 class="d-inline text-success fw-bold"><field name="total_eq_usdt" readonly="1"/> USDT</h5></div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- HERENCIA FORMULARIO DE COMPRAS COMPATIBLE ODOO 18 -->
+    <record id="purchase_order_form_inherit_multicurrency" model="ir.ui.view">
+        <field name="name">purchase.order.form.inherit.multicurrency</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/div[hasclass('oe_title')]" position="before">
+                <div class="o_row mb16">
+                    <span class="fw-bold me-2">Tasa Aplicada:</span>
+                    <field name="tipo_tasa_aplicada" widget="selection" class="oe_inline fw-bold text-primary"/>
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='price_unit']" position="after">
+                <field name="precio_equivalente_linea" string="Precio Eq. USD" readonly="1" force_save="1" class="fw-bold text-success"/>
+            </xpath>
+            <xpath expr="//group[hasclass('oe_subtotal_footer')]" position="after">
+                <div class="oe_subtotal_footer_separator oe_right mt16 p-3 bg-light border rounded text-end" style="width: 300px; float: right; clear: both;">
+                    <div class="mb-2"><span class="fw-bold text-muted me-2">Equivalente BCV:</span><h5 class="d-inline text-primary fw-bold"><field name="total_eq_usd" readonly="1"/> USD</h5></div>
+                    <div><span class="fw-bold text-muted me-2">Equivalente P2P:</span><h5 class="d-inline text-success fw-bold"><field name="total_eq_usdt" readonly="1"/> USDT</h5></div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

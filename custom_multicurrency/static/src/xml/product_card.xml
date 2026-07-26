@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="custom_multicurrency.ProductCard" t-inherit="point_of_sale.ProductCard" t-inherit-mode="extension" owl="1">
+        <!-- Inyección limpia en Odoo 18 al final del bloque informativo del producto -->
+        <xpath expr="//div[hasclass('product-content')]" position="inside">
+            <div class="product-price-usd text-success fw-bold mt-1" style="font-size: 0.85em; text-align: right;">
+                Ref: $ <t t-esc="props.product and props.product.price ? (props.product.price / 50.12).toFixed(2) : '0.00'"/>
+            </div>
+        </xpath>
+    </t>
+</templates>

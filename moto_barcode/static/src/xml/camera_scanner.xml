@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="moto_barcode.CameraScannerPopup">
+        <div t-if="props.isActive" 
+             class="movable-scanner-popup position-absolute shadow-lg bg-dark rounded-3 overflow-hidden"
+             t-attf-style="top: {{state.top}}px; left: {{state.left}}px; width: 300px; z-index: 9999; border: 2px solid #ff9640;">
+            
+            <!-- Barra de cabecera arrastrable -->
+            <div class="scanner-header d-flex justify-content-between align-items-center p-2 bg-secondary text-white cursor-move"
+                 t-on-mousedown="onMouseDown">
+                <span class="fw-bold"><i class="fa fa-camera me-1"/> Escáner Activo</span>
+                <button class="btn btn-sm btn-danger p-1 line-height-1" t-on-click="stopCamera">
+                    <i class="fa fa-times"/>
+                </button>
+            </div>
+
+            <!-- Contenedor del video -->
+            <div class="scanner-body position-relative bg-black" style="min-height: 200px;">
+                <video t-ref="videoCanvas" autoplay="true" muted="true" playsinline="true" class="w-100 h-100 d-block"/>
+                <div class="scanner-overlay position-absolute top-50 start-50 translate-middle w-75 h-50 border border-success border-2 shadow-sm rounded" style="pointer-events: none; opacity: 0.5;">
+                </div>
+            </div>
+
+            <!-- Pie con info -->
+            <div class="scanner-footer p-2 text-center text-white-50 fs-small">
+                Mueve esta ventana según necesites
+            </div>
+        </div>
+    </t>
+</templates>

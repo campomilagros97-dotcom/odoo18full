@@ -1,0 +1,5 @@
+id,name,vat,street,city,contributor_type,country_id:id,property_account_position_id:id
+partner_demo_1,Andes Digital Systems,J123456789,Av. Francisco de Miranda,Caracas,special,base.ve,moto_demo_data.fiscal_position_especial
+partner_demo_2,Moto Repuestos El Chamo,J987654321,Calle Sucre,Valencia,ordinary,base.ve,moto_demo_data.fiscal_position_ordinario
+partner_demo_3,Juan Perez (No Cont),V11223344,Residencias Las Flores,Maracay,natural,base.ve,moto_demo_data.fiscal_position_exento
+partner_seniat,SENIAT (Ente Gubernamental),G200003030,Torre SENIAT,Caracas,special,base.ve,moto_demo_data.fiscal_position_especial

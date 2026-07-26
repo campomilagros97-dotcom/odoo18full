@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_workshop_vehicle_tree" model="ir.ui.view">
+        <field name="name">workshop.vehicle.list</field>
+        <field name="model">workshop.vehicle</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="plate"/>
+                <field name="internal_code"/>
+                <field name="partner_id"/>
+                <field name="brand"/>
+                <field name="model"/>
+                <field name="year"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_workshop_vehicle_form" model="ir.ui.view">
+        <field name="name">workshop.vehicle.form</field>
+        <field name="model">workshop.vehicle</field>
+        <field name="arch" type="xml">
+            <form string="Vehículo">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="plate"/>
+                            <field name="internal_code"/>
+                            <field name="partner_id"/>
+                        </group>
+                        <group>
+                            <field name="brand"/>
+                            <field name="model"/>
+                            <field name="year"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="note"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_workshop_vehicle_search" model="ir.ui.view">
+        <field name="name">workshop.vehicle.search</field>
+        <field name="model">workshop.vehicle</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="plate"/>
+                <field name="internal_code"/>
+                <field name="partner_id"/>
+                <field name="brand"/>
+                <field name="model"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_workshop_vehicle" model="ir.actions.act_window">
+        <field name="name">Vehículos</field>
+        <field name="res_model">workshop.vehicle</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_workshop_root"
+        name="Taller"
+        web_icon="workshop_vehicle_profile,static/description/icon.png"
+        groups="workshop_vehicle_profile.group_workshop_manager,workshop_vehicle_profile.group_workshop_advisor,workshop_vehicle_profile.group_workshop_mechanic"
+        sequence="60"
+    />
+    <menuitem
+        id="menu_workshop_vehicles"
+        name="Vehículos"
+        parent="workshop_vehicle_profile.menu_workshop_root"
+        action="workshop_vehicle_profile.action_workshop_vehicle"
+        groups="workshop_vehicle_profile.group_workshop_manager,workshop_vehicle_profile.group_workshop_advisor,workshop_vehicle_profile.group_workshop_mechanic"
+        sequence="10"
+    />
+</odoo>

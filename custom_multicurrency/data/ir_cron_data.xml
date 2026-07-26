@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Cron para la actualización automática de tasas -->
+        <record id="ir_cron_actualizar_tasas_bcv_binance" model="ir.cron">
+            <name>Multimoneda: Actualización Automática BCV y Binance</name>
+            <model_id ref="model_res_config_settings"/>
+            <state>code</state>
+            <code>model._cron_actualizar_tasas()</code>
+            <interval_number>1</interval_number>
+            <interval_type>days</interval_type>
+            <numbercall>-1</numbercall>
+            <active>True</active>
+            <nextcall eval="(datetime.now().replace(hour=13, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_workshop_service_history_wizard_form" model="ir.ui.view">
+        <field name="name">workshop.service.history.wizard.form</field>
+        <field name="model">workshop.service.history.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Historial de servicio">
+                <group>
+                    <group>
+                        <field name="vehicle_id"/>
+                        <field name="partner_id"/>
+                    </group>
+                    <group>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                    </group>
+                </group>
+                <button name="action_compute" type="object" string="Calcular" class="btn-primary"/>
+                <field name="line_ids" nolabel="1">
+                    <list create="false" delete="false">
+                        <field name="order_id"/>
+                        <field name="vehicle_id"/>
+                        <field name="partner_id"/>
+                        <field name="checkin_datetime"/>
+                        <field name="state"/>
+                        <field name="diagnosis"/>
+                    </list>
+                </field>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_workshop_service_history_wizard" model="ir.actions.act_window">
+        <field name="name">Historial de servicio</field>
+        <field name="res_model">workshop.service.history.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+    </record>
+
+    <menuitem
+        id="menu_workshop_service_history"
+        name="Historial de servicio"
+        parent="workshop_vehicle_profile.menu_workshop_root"
+        action="workshop_service_history.action_workshop_service_history_wizard"
+        groups="workshop_vehicle_profile.group_workshop_manager,workshop_vehicle_profile.group_workshop_advisor"
+        sequence="30"
+    />
+</odoo>

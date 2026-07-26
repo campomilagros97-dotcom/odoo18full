@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_fiscal_venezuela" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.fiscal.venezuela</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="point_of_sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='pos_interface_section']" position="inside">
+                
+                <!-- SECCIÓN 1: MÁQUINA FISCAL SENIAT -->
+                <setting string="Máquina Fiscal SENIAT (Venezuela)" help="Habilita la facturación legal indexada al SENIAT.">
+                    <div class="content-group">
+                        <div class="row mt16">
+                            <label string="¿Usa Impresora Fiscal?" for="is_fiscal_printer" class="col-lg-4 o_light_label"/>
+                            <field name="is_fiscal_printer"/>
+                        </div>
+                        <div invisible="not is_fiscal_printer" class="mt16 border-start ps-3 ms-1">
+                            <div class="row mt8">
+                                <label string="URL del Proxy" for="fiscal_proxy_url" class="col-lg-4 o_light_label"/>
+                                <field name="fiscal_proxy_url"/>
+                            </div>
+                            <div class="row mt8">
+                                <label string="Marca" for="marca_impresora" class="col-lg-4 o_light_label"/>
+                                <field name="marca_impresora"/>
+                            </div>
+                            
+                            <!-- 👇 ADAPTACIÓN SENIAT: Muestra el serial del dispositivo con el Botón de Acción 👇 -->
+                            <div class="row mt8 bg-light p-2 rounded align-items-center">
+                                <label string="Serial Impresora Fiscal" for="fiscal_serial" class="col-lg-4 o_light_label"/>
+                                <div class="col-lg-8 d-flex gap-2 align-items-center">
+                                    <field name="fiscal_serial" class="flex-grow-1"/>
+                                    <!-- Botón azul que ejecuta la lógica de detección asíncrona de Python -->
+                                    <button string="Detectar Serial" 
+                                            type="object" 
+                                            name="action_detect_fiscal_serial_settings" 
+                                            class="btn btn-primary btn-sm d-flex align-items-center gap-1"/>
+                                </div>
+                            </div>
+                            
+                            <div class="row mt8">
+                                <label string="Conexión" for="tipo_conexion" class="col-lg-4 o_light_label"/>
+                                <field name="tipo_conexion"/>
+                            </div>
+                            <div invisible="tipo_conexion != 'SERIAL'" class="row mt8 bg-light p-2 rounded">
+                                <label string="Puerto COM" for="puerto_serial" class="col-lg-4 o_light_label"/>
+                                <field name="puerto_serial"/>
+                            </div>
+                            <div invisible="tipo_conexion != 'RED'" class="row mt8 bg-light p-2 rounded">
+                                <label string="IP Fiscal" for="ip_red" class="col-lg-4 o_light_label"/>
+                                <field name="ip_red"/>
+                            </div>
+                        </div>
+                    </div>
+                </setting>
+
+                <!-- SECCIÓN 2: TIQUERA TÉRMICA NO FISCAL -->
+                <setting string="Tiquera Térmica Comercial" help="Para comprobantes internos, comandas o notas de entrega sin valor fiscal.">
+                    <div class="content-group">
+                        <div class="row mt16">
+                            <label string="¿Activar Tiquera Térmica?" for="is_thermal_printer" class="col-lg-4 o_light_label"/>
+                            <field name="is_thermal_printer"/>
+                        </div>
+                        <div invisible="not is_thermal_printer" class="mt16 border-start ps-3 ms-1">
+                            <div class="row mt8">
+                                <label string="Forma de Conexión" for="tipo_conexion_termica" class="col-lg-4 o_light_label"/>
+                                <field name="tipo_conexion_termica"/>
+                            </div>
+                            <div invisible="tipo_conexion_termica != 'USB'" class="row mt8 bg-light p-2 rounded">
+                                <label string="Nombre en Windows" for="puerto_usb_termica" class="col-lg-4 o_light_label"/>
+                                <field name="puerto_usb_termica"/>
+                            </div>
+                            <div invisible="tipo_conexion_termica != 'RED'" class="row mt8 bg-light p-2 rounded">
+                                <label string="IP de la Tiquera" for="ip_red_termica" class="col-lg-4 o_light_label"/>
+                                <field name="ip_red_termica"/>
+                            </div>
+                        </div>
+                    </div>
+                </setting>
+
+            </xpath>
+        </field>
+    </record>
+</odoo>

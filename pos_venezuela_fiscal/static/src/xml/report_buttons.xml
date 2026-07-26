@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates id="template" xml:space="preserve">
+    <!-- Heredamos del componente de botones de acción de Odoo 18 comercial -->
+    <t t-name="pos_venezuela_fiscal.ControlButtons" t-inherit="point_of_sale.ControlButtons" t-inherit-mode="extension" owl="1">
+        <xpath expr="//div[hasclass('control-buttons')]" position="inside">
+            <!-- Botón de Reporte X (Diseño grande azul) -->
+            <button class="button control-button btn btn-primary w-100 mb-2 py-2 d-flex align-items-center justify-content-center gap-2" style="font-weight: bold; font-size: 14px;"
+                    t-on-click="() => this.pos.env.services.notification.add('Disparando Reporte X local...', {type: 'info'}) or fetch('http://localhost:5000/reporte_fiscal', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({tipo: 'X'})})">
+                <i class="fa fa-print"></i> Reporte X (Turno)
+            </button>
+            
+            <!-- Botón de Reporte Z (Diseño grande rojo SENIAT) -->
+            <button class="button control-button btn btn-danger w-100 py-2 d-flex align-items-center justify-content-center gap-2" style="font-weight: bold; font-size: 14px; background-color: #dc3545; border-color: #dc3545;"
+                    t-on-click="() => this.pos.env.services.notification.add('Disparando Reporte Z SENIAT...', {type: 'warning'}) or fetch('http://localhost:5000/reporte_fiscal', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({tipo: 'Z'})})">
+                <i class="fa fa-shield"></i> Reporte Z (SENIAT)
+            </button>
+        </xpath>
+    </t>
+</templates>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_workshop_service_order_tree" model="ir.ui.view">
+        <field name="name">workshop.service.order.list</field>
+        <field name="model">workshop.service.order</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="checkin_datetime"/>
+                <field name="vehicle_id"/>
+                <field name="partner_id"/>
+                <field name="state"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_workshop_service_order_form" model="ir.ui.view">
+        <field name="name">workshop.service.order.form</field>
+        <field name="model">workshop.service.order</field>
+        <field name="arch" type="xml">
+            <form string="Orden de servicio">
+                <header>
+                    <button name="action_receive" type="object" string="Recibir" invisible="state != 'draft'" class="btn-primary"/>
+                    <button name="action_diagnose" type="object" string="Diagnosticar" invisible="state not in ('received',)" class="btn-primary"/>
+                    <button name="action_start" type="object" string="Iniciar" invisible="state not in ('diagnosed',)" class="btn-primary"/>
+                    <button name="action_mark_done" type="object" string="Marcar como hecho" invisible="state not in ('in_progress',)" class="btn-primary"/>
+                    <button name="action_deliver" type="object" string="Entregar" invisible="state not in ('in_progress', 'done')" class="btn-primary"/>
+                    <button name="action_cancel" type="object" string="Cancelar" invisible="state in ('delivered', 'cancelled')"/>
+                    <button name="action_reset_to_draft" type="object" string="Restablecer a borrador" invisible="state != 'cancelled'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,received,diagnosed,in_progress,done,delivered,cancelled"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" readonly="1"/>
+                            <field name="vehicle_id"/>
+                            <field name="partner_id" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="checkin_datetime"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="diagnosis"/>
+                        <field name="notes"/>
+                    </group>
+                    <notebook>
+                        <page string="Tareas">
+                            <field name="task_ids" nolabel="1">
+                                <list editable="bottom">
+                                    <field name="description"/>
+                                    <field name="mechanic_id"/>
+                                    <field name="estimated_hours"/>
+                                    <field name="spent_hours"/>
+                                    <field name="state"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_workshop_service_order_search" model="ir.ui.view">
+        <field name="name">workshop.service.order.search</field>
+        <field name="model">workshop.service.order</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="vehicle_id"/>
+                <field name="partner_id"/>
+                <field name="state"/>
+                <filter string="Abiertas" name="open_orders" domain="[('state', 'not in', ('delivered', 'cancelled'))]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_workshop_service_order" model="ir.actions.act_window">
+        <field name="name">Órdenes de servicio</field>
+        <field name="res_model">workshop.service.order</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_workshop_service_orders"
+        name="Órdenes de servicio"
+        parent="workshop_vehicle_profile.menu_workshop_root"
+        action="workshop_service_order.action_workshop_service_order"
+        sequence="20"
+        groups="workshop_vehicle_profile.group_workshop_manager,workshop_vehicle_profile.group_workshop_advisor,workshop_vehicle_profile.group_workshop_mechanic"
+    />
+</odoo>

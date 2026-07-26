@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pos_pos_form_inherit_taller_tasas" model="ir.ui.view">
+        <field name="name">pos.order.form.inherit.taller.tasas</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_pos_form"/>
+        <field name="arch" type="xml">
+            <!-- INYECCIÓN SEGURA JUSTO DEBAJO DE LOS TOTALES EN BOLÍVARES -->
+            <xpath expr="//group[@class='oe_subtotal_footer oe_right']" position="inside">
+                <field name="tasa_referencia_bcv" class="fw-bold text-primary" style="font-size: 14px;"/>
+                <field name="tasa_referencia_binance" class="fw-bold text-success" style="font-size: 14px;"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

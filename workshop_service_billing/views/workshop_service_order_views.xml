@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_workshop_service_order_form_billing" model="ir.ui.view">
+        <field name="name">workshop.service.order.form.billing</field>
+        <field name="model">workshop.service.order</field>
+        <field name="inherit_id" ref="workshop_service_order.view_workshop_service_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_receive']" position="attributes">
+                <attribute name="groups">workshop_vehicle_profile.group_workshop_manager,workshop_vehicle_profile.group_workshop_advisor</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='action_diagnose']" position="attributes">
+                <attribute name="groups">workshop_vehicle_profile.group_workshop_manager,workshop_vehicle_profile.group_workshop_advisor</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='action_cancel']" position="attributes">
+                <attribute name="groups">workshop_vehicle_profile.group_workshop_manager,workshop_vehicle_profile.group_workshop_advisor</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='action_reset_to_draft']" position="attributes">
+                <attribute name="groups">workshop_vehicle_profile.group_workshop_manager,workshop_vehicle_profile.group_workshop_advisor</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='action_start']" position="attributes">
+                <attribute name="groups">workshop_vehicle_profile.group_workshop_manager,workshop_vehicle_profile.group_workshop_advisor,workshop_vehicle_profile.group_workshop_mechanic</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='action_mark_done']" position="attributes">
+                <attribute name="groups">workshop_vehicle_profile.group_workshop_manager,workshop_vehicle_profile.group_workshop_advisor,workshop_vehicle_profile.group_workshop_mechanic</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='action_deliver']" position="attributes">
+                <attribute name="groups">workshop_vehicle_profile.group_workshop_manager,workshop_vehicle_profile.group_workshop_advisor,workshop_vehicle_profile.group_workshop_mechanic</attribute>
+            </xpath>
+
+            <xpath expr="//header" position="inside">
+                <button
+                    name="action_mechanic_receive_unit"
+                    type="object"
+                    string="Recepción mecánico"
+                    class="btn-secondary"
+                    groups="workshop_vehicle_profile.group_workshop_manager,workshop_vehicle_profile.group_workshop_advisor,workshop_vehicle_profile.group_workshop_mechanic"
+                    invisible="state in ('draft', 'delivered', 'cancelled') or mechanic_status != 'pending'"
+                />
+                <button
+                    name="action_mechanic_ready_for_delivery"
+                    type="object"
+                    string="Listo para entrega"
+                    class="btn-secondary"
+                    groups="workshop_vehicle_profile.group_workshop_manager,workshop_vehicle_profile.group_workshop_advisor,workshop_vehicle_profile.group_workshop_mechanic"
+                    invisible="state in ('draft', 'delivered', 'cancelled') or mechanic_status != 'received'"
+                />
+                <button
+                    name="action_validate_pre_delivery"
+                    type="object"
+                    string="Validar pre-entrega"
+                    class="btn-primary"
+                    groups="workshop_vehicle_profile.group_workshop_manager,workshop_vehicle_profile.group_workshop_advisor,workshop_vehicle_profile.group_workshop_mechanic"
+                    invisible="state not in ('in_progress', 'done') or pre_delivery_validated"
+                />
+                <button
+                    name="action_create_billing_document"
+                    type="object"
+                    string="Crear documento de cobro"
+                    class="btn-primary"
+                    groups="workshop_vehicle_profile.group_workshop_manager,workshop_vehicle_profile.group_workshop_advisor"
+                    invisible="state not in ('done', 'delivered')"
+                />
+                <button
+                    name="action_open_register_payment"
+                    type="object"
+                    string="Registrar pago"
+                    class="btn-primary"
+                    groups="workshop_vehicle_profile.group_workshop_manager,workshop_vehicle_profile.group_workshop_advisor"
+                    invisible="invoice_count == 0"
+                />
+            </xpath>
+
+            <xpath expr="//sheet" position="inside">
+                <div class="oe_button_box" name="button_box">
+                    <button
+                        name="action_view_invoices"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-file-text-o"
+                        groups="workshop_vehicle_profile.group_workshop_manager,workshop_vehicle_profile.group_workshop_advisor"
+                        invisible="invoice_count == 0"
+                    >
+                        <field name="invoice_count" widget="statinfo" string="Facturas"/>
+                    </button>
+                    <button
+                        name="action_view_sale_orders"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-shopping-cart"
+                        groups="workshop_vehicle_profile.group_workshop_manager,workshop_vehicle_profile.group_workshop_advisor"
+                        invisible="sale_order_count == 0"
+                    >
+                        <field name="sale_order_count" widget="statinfo" string="Ventas"/>
+                    </button>
+                </div>
+            </xpath>
+
+            <xpath expr="//group[field[@name='diagnosis']]" position="after">
+                <group string="Control de taller">
+                    <group>
+                        <field name="mechanic_status" readonly="1"/>
+                        <field name="mechanic_received_by_id" readonly="1"/>
+                        <field name="mechanic_received_datetime" readonly="1"/>
+                        <field name="mechanic_ready_by_id" readonly="1"/>
+                        <field name="mechanic_ready_datetime" readonly="1"/>
+                    </group>
+                    <group>
+                        <field name="pre_delivery_validated" readonly="1"/>
+                        <field name="pre_delivery_validated_by_id" readonly="1"/>
+                        <field name="pre_delivery_validated_datetime" readonly="1"/>
+                        <field name="pre_delivery_issue_count" readonly="1"/>
+                        <field name="pre_delivery_last_note" readonly="1"/>
+                    </group>
+                </group>
+                <group string="Comercial">
+                    <group>
+                        <field name="billing_route"/>
+                        <field name="labor_amount_total" readonly="1"/>
+                        <field name="parts_amount_total" readonly="1"/>
+                        <field name="amount_total_to_bill" readonly="1"/>
+                    </group>
+                    <group>
+                        <field name="payment_status" readonly="1"/>
+                        <field name="paid_amount_total" readonly="1"/>
+                        <field name="residual_amount_total" readonly="1"/>
+                    </group>
+                </group>
+            </xpath>
+
+            <xpath expr="//notebook" position="inside">
+                <page string="Mano de obra">
+                    <field name="labor_line_ids" nolabel="1">
+                        <list editable="bottom">
+                            <field name="mechanic_id"/>
+                            <field name="description"/>
+                            <field name="pricing_mode"/>
+                            <field name="hours" optional="show"/>
+                            <field name="rate"/>
+                            <field name="amount" readonly="1"/>
+                        </list>
+                    </field>
+                </page>
+                <page string="Repuestos">
+                    <field name="parts_line_ids" nolabel="1">
+                        <list editable="bottom">
+                            <field name="product_id"/>
+                            <field name="quantity"/>
+                            <field name="uom_id" readonly="1"/>
+                            <field name="source_location_id"/>
+                            <field name="consume_location_id"/>
+                            <field name="estimated_cost" readonly="1"/>
+                            <field name="state" readonly="1"/>
+                            <button name="action_consume" type="object" string="Consumir" invisible="state != 'draft'"/>
+                            <button name="action_cancel" type="object" string="Cancelar" invisible="state != 'draft'"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

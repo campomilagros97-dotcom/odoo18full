@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_account_move_form_sign" model="ir.ui.view">
+        <field name="name">account.move.form.sign</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <!-- Botón 'Recabar Firma' eliminado de la cabecera según requerimiento de limpieza de interfaz -->
+            <!--
+            <xpath expr="//header" position="inside">
+                <button name="action_request_signature" string="Recabar Firma"
+                        type="object" class="btn-secondary" icon="fa-pencil"
+                        groups="moto_sign_account.group_moto_sign_invoice"
+                        invisible="move_type not in ('out_invoice', 'out_receipt')"/>
+            </xpath>
+            -->
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="sign_request_id" readonly="1" invisible="not sign_request_id"/>
+                <field name="signature_image" widget="image" invisible="not signature_image"
+                       style="max-width: 200px;"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

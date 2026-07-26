@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Tasas de Cambio de Ejemplo (Moto Multicurrency) -->
+        <record id="demo_rate_usd" model="moto.currency.config">
+            <field name="name">USD</field>
+            <field name="currency_id" ref="base.USD"/>
+            <field name="rate">484.50</field>
+            <field name="active_display" eval="True"/>
+        </record>
+
+        <!-- Imágenes de Productos -->
+        <record id="product_gn125_red" model="product.template">
+            <field name="name">Suzuki GN 125 (Roja)</field>
+            <field name="image_1920" type="base64" file="moto_demo_data/static/img/suzuki_gn125.png"/>
+        </record>
+        <record id="product_tire_pirelli_angel" model="product.template">
+            <field name="name">Caucho Angel GT Pirelli</field>
+            <field name="image_1920" type="base64" file="moto_demo_data/static/img/tire_pirelli.png"/>
+        </record>
+        <record id="product_oil_motul_5100" model="product.template">
+            <field name="name">Aceite Motul 5100 (1L)</field>
+            <field name="image_1920" type="base64" file="moto_demo_data/static/img/motul_oil.png"/>
+        </record>
+        <record id="product_helmet_ls2" model="product.template">
+            <field name="name">Casco LS2 FF352</field>
+            <field name="image_1920" type="base64" file="moto_demo_data/static/img/ls2_helmet.png"/>
+        </record>
+        <record id="product_jacket_revit" model="product.template">
+            <field name="name">Chaqueta Revit Eclipse</field>
+            <field name="image_1920" type="base64" file="moto_demo_data/static/img/revit_jacket.png"/>
+        </record>
+    </data>
+</odoo>

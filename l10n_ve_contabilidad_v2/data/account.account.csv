@@ -1,0 +1,332 @@
+id,name,code,account_type,reconcile
+account_puc_110101,Caja Fuerte (Bs.),1.1.01.01,asset_cash,False
+account_puc_110102,Caja Chica (Bs.),1.1.01.02,asset_cash,False
+account_puc_110103,Caja Efectivo Divisas ($),1.1.01.03,asset_cash,False
+account_puc_110201,Bancos Nacionales (Bs.),1.1.02.01,asset_cash,False
+account_puc_110202,Bancos Nacionales Divisas ($),1.1.02.02,asset_cash,False
+account_puc_110203,Bancos Internacionales (Zelle/Wire),1.1.02.03,asset_cash,False
+account_puc_110301,Cuentas por Cobrar Clientes,1.1.03.01,asset_receivable,True
+account_puc_110302,Anticipos dados a Proveedores,1.1.03.02,asset_current,False
+account_puc_110401,Crédito Fiscal IVA,1.1.04.01,asset_current,False
+account_puc_110402,Retenciones de IVA por Cobrar,1.1.04.02,asset_current,False
+account_puc_110403,Retenciones de ISLR por Cobrar,1.1.04.03,asset_current,False
+account_puc_110404,Anticipos de ISLR,1.1.04.04,asset_current,False
+account_puc_110501,Inventario de Mercancía,1.1.05.01,asset_current,False
+account_puc_110502,Mercancía en Tránsito,1.1.05.02,asset_current,False
+account_puc_120101,Mobiliario y Equipo,1.2.01.01,asset_fixed,False
+account_puc_120102,Equipos de Computación,1.2.01.02,asset_fixed,False
+account_puc_120103,Vehículos,1.2.01.03,asset_fixed,False
+account_puc_120201,Depreciación Acumulada,1.2.02.01,asset_fixed,False
+account_puc_210101,Cuentas por Pagar Proveedores,2.1.01.01,liability_payable,True
+account_puc_210102,Anticipos de Clientes,2.1.01.02,liability_payable,True
+account_puc_210201,Sueldos y Salarios por Pagar,2.1.02.01,liability_current,False
+account_puc_210202,Aportes Patronales por Pagar (IVSS/FAOV/INCES),2.1.02.02,liability_current,False
+account_puc_210301,Débito Fiscal IVA,2.1.03.01,liability_current,False
+account_puc_210302,Retenciones de IVA por Pagar,2.1.03.02,liability_current,False
+account_puc_210303,IGTF por Pagar (3%),2.1.03.03,liability_current,False
+account_puc_210304,Retenciones de ISLR por Pagar,2.1.03.04,liability_current,False
+account_puc_210305,Impuesto sobre la Renta por Pagar,2.1.03.05,liability_current,False
+account_puc_210306,Impuestos Municipales por Pagar,2.1.03.06,liability_current,False
+account_puc_310101,Capital Social,3.1.01.01,equity,False
+account_puc_310201,Reserva Legal,3.1.02.01,equity,False
+account_puc_310301,Resultados Acumulados,3.1.03.01,equity,False
+account_puc_310401,Resultado del Ejercicio,3.1.04.01,equity,False
+account_puc_410101,Ventas de Mercancía,4.1.01.01,income,False
+account_puc_410102,Ventas de Servicios,4.1.01.02,income,False
+account_puc_410201,Devoluciones en Ventas,4.1.02.01,income,False
+account_puc_420101,Ingresos por Intereses,4.2.01.01,income_other,False
+account_puc_420102,Diferencia en Cambio Positiva,4.2.01.02,income_other,False
+account_puc_510101,Costo de Ventas,5.1.01.01,expense_direct_cost,False
+account_puc_510102,Ajustes de Inventario,5.1.01.02,expense_direct_cost,False
+account_puc_610101,Sueldos y Salarios,6.1.01.01,expense,False
+account_puc_610102,Beneficios Laborales (Cestaticket),6.1.01.02,expense,False
+account_puc_610103,Aportes Patronales,6.1.01.03,expense,False
+account_puc_610201,Alquileres,6.1.02.01,expense,False
+account_puc_610202,Servicios Públicos (Luz/Agua/Teléfono),6.1.02.02,expense,False
+account_puc_610203,Honorarios Profesionales,6.1.02.03,expense,False
+account_puc_610204,Publicidad y Mercadeo,6.1.02.04,expense,False
+account_puc_610205,Mantenimiento y Reparaciones,6.1.02.05,expense,False
+account_puc_610206,Suministros de Oficina,6.1.02.06,expense,False
+account_puc_610301,Gasto por IGTF,6.1.03.01,expense,False
+account_puc_610302,Impuestos Municipales y Patentes,6.1.03.02,expense,False
+account_puc_610303,Tasas y Contribuciones,6.1.03.03,expense,False
+account_puc_610401,Gasto por Depreciación,6.1.04.01,expense_depreciation,False
+account_puc_620101,Comisiones Bancarias,6.2.01.01,expense,False
+account_puc_620102,Diferencia en Cambio Negativa,6.2.01.02,expense,False
+account_puc_620103,ISLR del Ejercicio,6.2.01.03,expense,False
+account_puc_1111001,Efectivo,1.1.11.001,asset_cash,False
+account_puc_1113001,Banco,1.1.13.001,asset_cash,False
+account_puc_1113002,Cuenta transitoria,1.1.13.002,asset_current,False
+account_puc_1113003,Recibos pendientes,1.1.13.003,asset_current,True
+account_puc_1113004,Pagos pendientes,1.1.13.004,asset_current,True
+account_puc_1115001,PAPELES COMERCIALES,1.1.15.001,equity,True
+account_puc_1115002,INVERSIONES TEMPORALES,1.1.15.002,equity,True
+account_puc_1115003,INVERSIONES EN BONOS M.N.,1.1.15.003,equity,True
+account_puc_1115004,INVERSIONES EN BONOS M.E.,1.1.15.004,equity,True
+account_puc_1121001,EFECTOS POR COBRAR NACIONALES,1.1.21.001,asset_receivable,True
+account_puc_1122001,CUENTAS POR COBRAR CLIENTES,1.1.22.001,asset_receivable,True
+account_puc_1122002,COBRO ANTICIPO CLIENTES,1.1.22.002,asset_current,True
+account_puc_1122003,CUENTAS POR COBRAR CLIENTES (POS),1.1.22.003,asset_receivable,True
+account_puc_1122004,CUENTAS POR COBRAR MAYORISTA,1.1.22.004,asset_receivable,True
+account_puc_1122005,CUENTAS POR COBRAR DETALLISTA,1.1.22.005,asset_receivable,True
+account_puc_1124001,PROVISION INCOBRALES NACIONALES,1.1.24.001,asset_current,True
+account_puc_1124002,PROVINCION INCOBRABLES EXTERIOR,1.1.24.002,asset_current,True
+account_puc_1125001,CUENTAS POR COBRAR CLIENTES,1.1.25.001,asset_receivable,True
+account_puc_1125002,PRESTAMOS PERSONALES,1.1.25.002,asset_current,True
+account_puc_1125003,CUENTAS POR COBRAR SOCIOS,1.1.25.003,asset_receivable,True
+account_puc_1125004,VIATICOS VENDEDORES,1.1.25.004,asset_current,True
+account_puc_1125006,VACACIONES,1.1.25.006,asset_current,True
+account_puc_1125007,UTILIDADES,1.1.25.007,asset_current,True
+account_puc_1125008,SEGURO DE VEHICULOS,1.1.25.008,asset_current,True
+account_puc_1127001,"ACCESORIOS AMD COMPUTADORAS,C.A.",1.1.27.001,asset_fixed,True
+account_puc_1127002,"COMERCIALIZADORA M321,C.A.",1.1.27.002,asset_fixed,True
+account_puc_1127003,"TIENDA DE INFORMATICA AMD, C.A.",1.1.27.003,asset_fixed,True
+account_puc_1127004,"COMERCIALIZADORA JGV 3000, C.A.",1.1.27.004,asset_fixed,True
+account_puc_1127005,"COMERCIALIZADORA LVG ELECTRONIC, C.A.",1.1.27.005,asset_fixed,True
+account_puc_1128001,CUENTAS POR PAGAR SOCIOS,1.1.28.001,liability_payable,True
+account_puc_1129001,ADELANTO A PROVEEDORES,1.1.29.001,asset_current,True
+account_puc_1129002,ENTES GUBERNAMENTALES,1.1.29.002,asset_current,True
+account_puc_1129003,Transferencia de liquidez,1.1.29.003,asset_current,True
+account_puc_1129004,DEPOSITOS VARIOS,1.1.29.004,asset_current,True
+account_puc_1129005,RECLAMO AL SEGURO,1.1.29.005,asset_current,True
+account_puc_1129009,OTRAS CUENTAS X COBRAR OTROS DEUDORES,1.1.29.009,asset_receivable,True
+account_puc_1131001,INVENTARIO FINAL,1.1.31.001,asset_current,True
+account_puc_1131002,INVENTARIOS DE MERCANCIA NACIONAL,1.1.31.002,asset_current,True
+account_puc_1131003,INVENTARIOS DE MERCANCIA EXTERIOR,1.1.31.003,asset_current,True
+account_puc_1131009,INVENTARIOS DE MERCANCIA EXTERIOR,1.1.31.009,asset_current,True
+account_puc_1134001,MERCANCIA EN TRANSITOS,1.1.34.001,asset_current,True
+account_puc_1141001,PUBLICIDAD,1.1.41.001,asset_current,True
+account_puc_1141002,SEGURO PREPAGADOS,1.1.41.002,asset_current,True
+account_puc_1141003,SEGURO H.C.M.,1.1.41.003,asset_current,True
+account_puc_1141004,ALQUILERES,1.1.41.004,asset_current,True
+account_puc_1151001,I.S.L.R. DECLARACION ESTIMADAS,1.1.51.001,asset_current,True
+account_puc_1151002,I.S.L.R. RETENIDO,1.1.51.002,asset_current,True
+account_puc_1151003,I.V.A. RETENIDO,1.1.51.003,asset_current,True
+account_puc_1151004,I.V.A. CREDITO FISCAL,1.1.51.004,asset_current,False
+account_puc_1151005,PATENTE  MUNICIPAL ESTIMADA,1.1.51.005,asset_current,True
+account_puc_1151006,I.V.A. CREDITO FISCAL IMPORTACION,1.1.51.006,asset_current,True
+account_puc_1211001,TERRENO COSTO ORIGINAL,1.2.11.001,asset_current,True
+account_puc_1211005,INMUEBLES COSTO ORIGINAL,1.2.11.005,asset_current,True
+account_puc_1211007,MAQUINARIAS Y EQUIPOS COSTO ORIGINAL,1.2.11.007,asset_current,True
+account_puc_1211009,VEHICULOS COSTO ORIGINAL,1.2.11.009,asset_current,True
+account_puc_1211011,MUEBLES Y ENSERES COSTO ORIGINAL,1.2.11.011,asset_current,True
+account_puc_1211013,LICENCIA & SOFWARE COSTO ORIGINAL,1.2.11.013,asset_current,True
+account_puc_1212001,TERRENOS COSTO ORIGINAL,1.2.12.001,asset_current,True
+account_puc_1212006,INMUEBLES COSTO ORIGINAL,1.2.12.006,asset_current,True
+account_puc_1212007,MAQUINARIAS Y EQUIPOS COSTO ORIGINAL,1.2.12.007,asset_current,True
+account_puc_1212009,VEHICULOS COSTO ORIGINAL,1.2.12.009,asset_current,True
+account_puc_1212011,MUEBLES Y ENSERES COSTO ORIGINAL,1.2.12.011,asset_current,True
+account_puc_1212015,MEJORAS A PROPIEDAD COSTO ORIGINAL,1.2.12.015,asset_current,True
+account_puc_1221001,INVERSIONES PERMANENTES,1.2.21.001,asset_current,True
+account_puc_1221003,BONOS TITULOS,1.2.21.003,asset_current,True
+account_puc_1221004,INVERSIONES EN BONOS M.N.,1.2.21.004,asset_current,True
+account_puc_1251001,IMPUESTOS DIFERIDOS I.S.L.R.,1.2.51.001,asset_current,True
+account_puc_1271001,MARCA DE FABRICA,1.2.71.001,asset_current,True
+account_puc_1271002,GASTOS DE CONSTITUCION,1.2.71.002,asset_current,True
+account_puc_1271005,OTRAS CUENTAS POR COBRAR,1.2.71.005,asset_receivable,True
+account_puc_1291001,DEPOSITOS GARANTIA PROVEEDORES,1.2.91.001,asset_current,True
+account_puc_1291002,DEPOSITOS GARANTIA BANCOS,1.2.91.002,asset_current,True
+account_puc_1291004,DEPOSITOS GARANTIA ARRENDAMIENTO LOCAL,1.2.91.004,asset_current,True
+account_puc_2121001,"T.W.C. COMPUTADORA, INC.",2.1.21.001,asset_current,True
+account_puc_2121002,"STARREC GROUP USA,INC",2.1.21.002,asset_current,True
+account_puc_2121003,MICRO INFORMATICA 11C,2.1.21.003,asset_current,True
+account_puc_2122001,CUENTAS POR PAGAR PROVEEDORES,2.1.22.001,liability_payable,True
+account_puc_2123001,"ACCESORIOS AMD COMPUTADORAS,C.A.",2.1.23.001,asset_current,True
+account_puc_2123002,"COMERCIALIZADORA M321,C.A.",2.1.23.002,asset_current,True
+account_puc_2123003,"TIENDA DE INFORMATICA AMD, C.A.",2.1.23.003,asset_current,True
+account_puc_2123004,"COMERCIALIZADORA JGV 3000, C.A.",2.1.23.004,asset_current,True
+account_puc_2123005,"COMERCIALIZADORA LVG ELECTRONIC, C.A.",2.1.23.005,asset_current,True
+account_puc_2124001,CUENTAS POR PAGAR SOCIOS,2.1.24.001,liability_payable,True
+account_puc_2151001,DIVIDENDO POR PAGAR VIGENTES,2.1.51.001,liability_payable,True
+account_puc_2151002,DIVDENDO POR COBRAR NO COBRADOS,2.1.51.002,asset_receivable,True
+account_puc_2161005,FONDO FIDEICOMISO,2.1.61.005,asset_current,True
+account_puc_2161006,FONDO DE AHORRO,2.1.61.006,asset_current,True
+account_puc_2161007,I.V.S.S APORTES EMPLEADOS,2.1.61.007,asset_current,True
+account_puc_2161008,F.A.O.V APORTES EMPLEADOS,2.1.61.008,asset_current,True
+account_puc_2161009,I.N.C.E.S APORTES EMPLEADOS,2.1.61.009,asset_current,True
+account_puc_2171001,I.V.S.S APORTE EMPRESA,2.1.71.001,asset_current,True
+account_puc_2171002,F.A.O.V. APORTE EMPRESA,2.1.71.002,asset_current,True
+account_puc_2171003,I.N.C.E.S APORTE EMPRESA,2.1.71.003,asset_current,True
+account_puc_2172001,RETENCIONES I.S.L.R. EMPLEADOS,2.1.72.001,asset_current,True
+account_puc_2172002,RETENCIONES I.S.L.R. PROVEEDORES,2.1.72.002,asset_current,True
+account_puc_2172003,I.V.A DEBITO FISCAL,2.1.72.003,asset_current,False
+account_puc_2172004,I.V.A.RETENIDO EN COMPRAS,2.1.72.004,asset_current,True
+account_puc_2173001,EMBARGO DE SUELDO,2.1.73.001,asset_current,True
+account_puc_2173002,PRESTAMOS SOBRE FIDEICOMISO,2.1.73.002,asset_current,True
+account_puc_2173003,SINDICATOS,2.1.73.003,asset_current,True
+account_puc_2175001,VACACIONES,2.1.75.001,asset_current,True
+account_puc_2175002,UTILIDADES,2.1.75.002,asset_current,True
+account_puc_2175003,PRESTACIONES SOCIALES,2.1.75.003,asset_current,True
+account_puc_2175004,INTERESES S/PRESTACIONES SOCIALES,2.1.75.004,asset_current,True
+account_puc_2175005,BONIFICACION ACCIDENTAL UNICA,2.1.75.005,asset_current,True
+account_puc_2175006,BONO VACACIONAL,2.1.75.006,asset_current,True
+account_puc_2175007,L.O.P.T.I.,2.1.75.007,asset_current,True
+account_puc_2175008,POLIZA DE SEGURO POR PAGAR,2.1.75.008,liability_payable,True
+account_puc_2175009,PUBLICIDAD Y PROPAGANDA,2.1.75.009,asset_current,True
+account_puc_2175010,COMISIONES,2.1.75.010,asset_current,True
+account_puc_2175011,ALQUILERES,2.1.75.011,asset_current,True
+account_puc_2175012,TARJETA CORPORATIVA,2.1.75.012,asset_current,True
+account_puc_2175015,CONVESION DE COMERCIALIZACION,2.1.75.015,asset_current,True
+account_puc_2175017,NOMINA POR PAGAR,2.1.75.017,liability_payable,True
+account_puc_2175018,IMPUESTOS POR PAGAR,2.1.75.018,liability_payable,True
+account_puc_2175019,PROGRAMA DE ALIMENTACION,2.1.75.019,asset_current,True
+account_puc_2175020,ADELANTO DE CLIENTES,2.1.75.020,asset_current,True
+account_puc_2181001,RESERVAS OPERATIVAS,2.1.81.001,asset_current,True
+account_puc_2181002,RESERVAS FINANCIERAS,2.1.81.002,asset_current,True
+account_puc_2181003,RESERVAS FISCALES,2.1.81.003,asset_current,True
+account_puc_2191001,I.S.L.R. ACUMULADOS GASTOS,2.1.91.001,asset_current,True
+account_puc_2191002,DECLARACION ESTIMADAS,2.1.91.002,asset_current,True
+account_puc_2191003,RAR AJUSTE INICIAL POR INFLACION,2.1.91.003,asset_current,True
+account_puc_2201111,PASIVOS A  CORTO PLAZO,2.2.01.111,asset_current,True
+account_puc_2511001,PASIVOS FINANCIEROS A LARGO PLAZO,2.5.11.001,asset_current,True
+account_puc_2521001,INDEMNIZACIONES SENCILLAS,2.5.21.001,asset_current,True
+account_puc_2521002,INDEMNIZACIONES DOBLES,2.5.21.002,asset_current,True
+account_puc_2581001,PASIVOS INTERCOMPANIAS,2.5.81.001,asset_current,True
+account_puc_2591001,OTROS PASIVOS A LARGO PLAZO,2.5.91.001,asset_current,True
+account_puc_3111001,CAPITAL SOCIAL PAGADO,3.1.11.001,asset_current,True
+account_puc_3111002,ACTUALIZACION DEL VALOR,3.1.11.002,asset_current,True
+account_puc_3111003,CAPITAL SUSCRITO POR COPBAR,3.1.11.003,asset_current,True
+account_puc_3131001,ACCIONES EN TESORERIA,3.1.31.001,asset_current,True
+account_puc_3131002,ACTUALIZACION DEL VALOR,3.1.31.002,asset_current,True
+account_puc_3211001,UTILIDADES NO DISTRIBUIDAS,3.2.11.001,asset_current,True
+account_puc_3211002,UTILIDADES DEL EJERCICIO,3.2.11.002,asset_current,True
+account_puc_3212001,REI-ACUMULADOS,3.2.12.001,asset_current,True
+account_puc_3212002,REI-EJERCICIO,3.2.12.002,asset_current,True
+account_puc_3212003,REAJUSTE POR INFLACION,3.2.12.003,asset_current,True
+account_puc_3212004,ACTUALIZACION DEL PATRIMONIO,3.2.12.004,asset_current,True
+account_puc_3212005,EXCLUSIONES FISCALES,3.2.12.005,asset_current,True
+account_puc_3221001,RETAM-ACTIVOS,3.2.21.001,asset_current,True
+account_puc_3221002,RETAM INVERSIONES,3.2.21.002,asset_current,True
+account_puc_3221003,RETAM-INVENTARIOS,3.2.21.003,asset_current,True
+account_puc_3311001,VALOR ORIGINAL RESERVA LEGAL,3.3.11.001,asset_current,True
+account_puc_3311002,ACTUALIZACION DEL VALOR,3.3.11.002,asset_current,True
+account_puc_3391001,VALOR ORIGINAL,3.3.91.001,asset_current,True
+account_puc_3391002,ACTUALIZACION DEL VALOR,3.3.91.002,asset_current,True
+account_puc_3911002,REI EJERCICIO,3.9.11.002,asset_current,True
+account_puc_4111001,CARTAS DE CREDITOS,4.1.11.001,asset_current,True
+account_puc_4111002,MERCANCIAS EN CONSIGNACION,4.1.11.002,asset_current,True
+account_puc_4511002,MERCANCIA EN CONSIGNACION P. COMPRA,4.5.11.002,asset_current,True
+account_puc_5111001,VENTAS NACIONALES AL MAYOR,5.1.11.001,income,True
+account_puc_5111002,VENTAS NACIONALES AL DETAL,5.1.11.002,asset_current,True
+account_puc_5111003,VENTAS EXPORTACION,5.1.11.003,asset_current,True
+account_puc_5111004,VENTAS INMUEBLES,5.1.11.004,asset_current,True
+account_puc_5112001,INGRESOS POR SERVICIOS,5.1.12.001,income,True
+account_puc_5114001,DESCUENTOS EN VENTAS,5.1.14.001,asset_current,True
+account_puc_5114002,DEVOLUCIONES EN VENTAS,5.1.14.002,asset_current,True
+account_puc_6111001,COSTO DE VENTAS,6.1.11.001,asset_current,True
+account_puc_7111001,DISTRIBUCION Y REPARTO LOCALES,7.1.11.001,asset_current,True
+account_puc_7111002,PROMOCIONES,7.1.11.002,asset_current,True
+account_puc_7111003,ACTIVIDADES REGIONALES,7.1.11.003,asset_current,True
+account_puc_7111004,EVENTOS ESPECIALES,7.1.11.004,asset_current,True
+account_puc_7111005,MATERIALES PROMOCIONALES,7.1.11.005,asset_current,True
+account_puc_7111006,PUBLICIDAD,7.1.11.006,asset_current,True
+account_puc_7111007,MEDIOS,7.1.11.007,asset_current,True
+account_puc_7111008,PRODUCCION MATERIAL P.O.P.,7.1.11.008,asset_current,True
+account_puc_7111009,CUENTAS INCOBRABLES NACIONALES,7.1.11.009,asset_current,True
+account_puc_7111010,TRANSPORTE Y FLETES,7.1.11.010,asset_current,True
+account_puc_7111011,PATENTE INDUSTRIA Y COMERCIO,7.1.11.011,asset_current,True
+account_puc_7131001,SUELDOS EMPLEADOS,7.1.31.001,asset_current,True
+account_puc_7131002,SUELDOS DIRECTIVOS,7.1.31.002,asset_current,True
+account_puc_7131003,HORAS EXTRAS,7.1.31.003,asset_current,True
+account_puc_7131004,HORAS EXTRAS,7.1.31.004,asset_current,True
+account_puc_7131005,COMISION AL PERSONAL,7.1.31.005,asset_current,True
+account_puc_7131006,TRANSPORTE Y ALIMENTACION,7.1.31.006,asset_current,True
+account_puc_7131007,PROGRAMA DE ALIMENTACION EMPLEADOS,7.1.31.007,asset_current,True
+account_puc_7131008,BENEFICIOS UNIFORMES,7.1.31.008,asset_current,True
+account_puc_7131009,BENEFICIOS COMEDOR,7.1.31.009,asset_current,True
+account_puc_7131010,BENEFICIOS SERVICIOS MEDICOS,7.1.31.010,asset_current,True
+account_puc_7131012,BENEFICIOS ADIESTRAMIENTOS-CURSOS,7.1.31.012,asset_current,True
+account_puc_7131013,BENEFICIOS BECAS,7.1.31.013,asset_current,True
+account_puc_7131016,PRESTACIONES SOCIALES,7.1.31.016,asset_current,True
+account_puc_7131017,INTERESES S/PRESTACIONES SOCIALES,7.1.31.017,asset_current,True
+account_puc_7131018,UTILIDADES,7.1.31.018,asset_current,True
+account_puc_7131019,VACACIONES,7.1.31.019,asset_current,True
+account_puc_7131020,BONO VACACIONAL,7.1.31.020,asset_current,True
+account_puc_7131021,CONTRIBUCIONES I.V.S.S.,7.1.31.021,asset_current,True
+account_puc_7131022,CONTRIBUCIONES F.A.O.V.,7.1.31.022,asset_current,True
+account_puc_7131023,I.N.C.E.S. CONTRIBUTIONS,7.1.31.023,asset_current,True
+account_puc_7131024,GASTOS PERSONAL PASANTE,7.1.31.024,asset_current,True
+account_puc_7131025,BONIFICACION UNICA ESPECIAL,7.1.31.025,asset_current,True
+account_puc_7131026,LOPCYMAT,7.1.31.026,asset_current,True
+account_puc_7131027,LOCTI,7.1.31.027,asset_current,True
+account_puc_7131028,SEGURO H.C.M.,7.1.31.028,asset_current,True
+account_puc_7131030,VIATICOS Y GASTOS DE REPRESENTACION,7.1.31.030,asset_current,True
+account_puc_7131033,PRIMA POR RENDIMIENTO,7.1.31.033,asset_current,True
+account_puc_7131035,GASTOS PERSONAL CONTRATADO,7.1.31.035,asset_current,True
+account_puc_7131036,GASTOS DE PERSONAL TRANSFERIDOS,7.1.31.036,asset_current,True
+account_puc_7151001,SUMINISTROS DE EQUIPOS DE OFICINA,7.1.51.001,expense,True
+account_puc_7151002,REPAROS,7.1.51.002,asset_current,True
+account_puc_7151003,MANTENIMIENTOS,7.1.51.003,asset_current,True
+account_puc_7151004,COMBUSTIBLES Y LUBRICANTES,7.1.51.004,asset_current,True
+account_puc_7151005,ARTICULOS DE OFICINA,7.1.51.005,asset_current,True
+account_puc_7151006,UTILES DE LIMPIEZA,7.1.51.006,asset_current,True
+account_puc_7151007,HONORARIOS PROFESIONALES,7.1.51.007,asset_current,True
+account_puc_7151009,SERVICIOS PUBLICOS,7.1.51.009,asset_current,True
+account_puc_7151010,ENERGIA ELECTRICA,7.1.51.010,asset_current,True
+account_puc_7151012,TELEFONOS Y TELEGRAFOS,7.1.51.012,asset_current,True
+account_puc_7151013,AGUA POTABLE Y REFRIGERIO,7.1.51.013,asset_current,True
+account_puc_7151014,ASEO URBANO,7.1.51.014,asset_current,True
+account_puc_7151015,FOTOCOPIADO,7.1.51.015,asset_current,True
+account_puc_7151016,ASEO Y LIMPIEZA,7.1.51.016,asset_current,True
+account_puc_7151017,PASAJES LOCALES Y EXT.DEDUCIBLES,7.1.51.017,asset_current,True
+account_puc_7151018,PASAJE EXTERIOR NO DEDUCIBLE,7.1.51.018,asset_current,True
+account_puc_7151019,VIATICOS DEDUCIBLES,7.1.51.019,asset_current,True
+account_puc_7151020,VIATICOS NO DEDUCIBLES,7.1.51.020,asset_current,True
+account_puc_7151021,GASTOS DE REPRESENTACION,7.1.51.021,asset_current,True
+account_puc_7151022,HOSPEDAJE,7.1.51.022,asset_current,True
+account_puc_7151023,EQUIPOS Y EVENTOS DEPOSRTIVOS,7.1.51.023,asset_current,True
+account_puc_7151024,CONVENSION  DE COMERCIALIZACION,7.1.51.024,asset_current,True
+account_puc_7151025,OBSEQUIOS,7.1.51.025,asset_current,True
+account_puc_7151026,ALQUILER DE LOCALES,7.1.51.026,asset_current,True
+account_puc_7151027,AVERIAS-PRODUCTOS,7.1.51.027,asset_current,True
+account_puc_7151028,AJUSTE DE INVENTARIOS DONADOS,7.1.51.028,asset_current,True
+account_puc_7151029,AJUSTE DE INVENTARIOS OBSOLETOS,7.1.51.029,asset_current,True
+account_puc_7151030,TRAMITES DE SOLVENCIAS,7.1.51.030,asset_current,True
+account_puc_7151031,CONDOMINIOS,7.1.51.031,asset_current,True
+account_puc_7151032,FLETES Y TRANSPORTES,7.1.51.032,asset_current,True
+account_puc_7151033,ESTACIONAMINETO,7.1.51.033,asset_current,True
+account_puc_7151035,TRAMITES LEGALES,7.1.51.035,asset_current,True
+account_puc_7151036,GASTOS DE SISTEMAS,7.1.51.036,asset_current,True
+account_puc_7151037,DERECHO DE FRENTE,7.1.51.037,asset_current,True
+account_puc_7151039,"COMIDAS, VIAJES Y TRASLADOS",7.1.51.039,asset_current,True
+account_puc_7151040,RELACIONES INDUSTRIALES,7.1.51.040,asset_current,True
+account_puc_7151041,GASTOS DE I.S.L.R.,7.1.51.041,asset_current,True
+account_puc_7151042,REPAROS,7.1.51.042,asset_current,True
+account_puc_7151043,SEGUROS,7.1.51.043,asset_current,True
+account_puc_7151044,PARTIDAS NO DEDUCIBLES,7.1.51.044,asset_current,True
+account_puc_7151045,SERVICIOS CONTRATADOS A TERCEROS,7.1.51.045,asset_current,True
+account_puc_7151046,BONIFICACION UNICA ESPECIAL,7.1.51.046,asset_current,True
+account_puc_7151047,SERVICIOS DE PUBLICIDAD,7.1.51.047,asset_current,True
+account_puc_7161002,INMUEBLES,7.1.61.002,asset_current,True
+account_puc_7161003,MAQUINARIAS Y EQUIPOS,7.1.61.003,asset_current,True
+account_puc_7161004,VEHICULOS,7.1.61.004,asset_current,True
+account_puc_7161005,MUEBLES Y ENSERES,7.1.61.005,asset_current,True
+account_puc_7161006,LICENCIA & SOFTWARE,7.1.61.006,asset_current,True
+account_puc_7161007,MEJORAS A PROPIEDAD,7.1.61.007,asset_current,True
+account_puc_7162001,SEGUROS,7.1.62.001,asset_current,True
+account_puc_9111001,INTERESES BANCOS NACIONALES,9.1.11.001,asset_current,True
+account_puc_9111002,COMSIONES Y GASTOS BANCARIOS,9.1.11.002,asset_current,True
+account_puc_9111003,COMISIONES TICKET DE ALIMENTACION,9.1.11.003,asset_current,True
+account_puc_9111099,OTROS EGRESOS,9.1.11.099,asset_current,True
+account_puc_9113002,INTERESES S/PRESTACIONES SOCIALES,9.1.13.002,asset_current,True
+account_puc_9113003,PERDIDAS EN VENTAS ACTIVOS FIJOS,9.1.13.003,asset_current,True
+account_puc_9113004,PERDIDAS EN INVERSIONES DE BONOS P.,9.1.13.004,asset_current,True
+account_puc_9113005,PERDIDAS EN VENTAS DE INVERSIONES,9.1.13.005,asset_current,True
+account_puc_9113006,PERDIDAS EN DIFERENCIAL CAMBIARIO,9.1.13.006,expense,True
+account_puc_9113007,AJUSTE DE ANOS ANTERIORES,9.1.13.007,asset_current,True
+account_puc_9113010,PERDIDA POR ROBO DE INVENTARIO,9.1.13.010,asset_current,True
+account_puc_9113012,FLUCTUACION CAMBIARIA NO REALIZADAS,9.1.13.012,asset_current,True
+account_puc_9114001,IMPUESTOS A LAS TRANSACIONES FINANCIERAS,9.1.14.001,asset_current,True
+account_puc_9211001,INTERESES DE BANCOS NACIONALES,9.2.11.001,asset_current,True
+account_puc_9211002,INTERESES DE BANCOS EXTRANJEROS,9.2.11.002,asset_current,True
+account_puc_9211003,OTROS INGRESOS FINANCIEROS,9.2.11.003,income,True
+account_puc_9212001,GANANCIAS EN VENTAS DE ACTIVOS FIJOS,9.2.12.001,asset_current,True
+account_puc_9212002,GANANCIAS EN VENTAS DE INVERSIONES,9.2.12.002,asset_current,True
+account_puc_9212003,GANANCIAS EN DIFERENCIAL CAMBIARIO,9.2.12.003,income,True
+account_puc_9212004,INTERESES VARIOS,9.2.12.004,asset_current,True
+account_puc_9212005,OTHER INCOME,9.2.12.005,income,True
+account_puc_9212006,AJUSTES ANOS ANTERIORES,9.2.12.006,asset_current,True
+account_puc_9990001,Ganancia por diferencia de efectivo,9.9.90.001,income_other,False
+account_puc_9990002,Perdida por diferencia de efectivo,9.9.90.002,expense,False
+account_puc_999997,Ganancia por descuento de efectivo,9.9.99.97,income_other,False
+account_puc_999998,Perdida por diferencia de efectivo,9.9.99.98,expense,False

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data noupdate="1">
+    <record id="bank_acc_partner_1" model="res.partner.bank">
+        <field name="acc_number">01021122334455667788</field>
+        <field name="partner_id" ref="moto_demo_data.partner_demo_1"/>
+        <field name="bank_id" ref="moto_demo_data.bank_venezuela"/>
+        <field name="acc_type">bank</field>
+        <field name="pago_movil_phone">+584241112233</field>
+        <field name="pago_movil_rif">V-11223344-0</field>
+    </record>
+
+    <record id="bank_acc_partner_2" model="res.partner.bank">
+        <field name="acc_number">01349988776655443322</field>
+        <field name="partner_id" ref="moto_demo_data.partner_demo_2"/>
+        <field name="bank_id" ref="moto_demo_data.bank_banesco"/>
+        <field name="acc_type">bank</field>
+        <field name="pago_movil_phone">+584149998877</field>
+        <field name="pago_movil_rif">V-99887766-0</field>
+    </record>
+</data>

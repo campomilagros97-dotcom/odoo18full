@@ -1,0 +1,61 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* workshop_service_billing
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-04-22 00:00+0000\n"
+"PO-Revision-Date: 2026-04-22 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: workshop_service_billing
+#: model:ir.model.fields,field_description:workshop_service_billing.field_workshop_service_order__billing_route
+msgid "Billing Route"
+msgstr "Ruta de facturación"
+
+#. module: workshop_service_billing
+#: model:ir.model.fields,field_description:workshop_service_billing.field_workshop_service_order__mechanic_status
+msgid "Mechanic Status"
+msgstr "Estado mecánico"
+
+#. module: workshop_service_billing
+#: model:ir.model.fields,field_description:workshop_service_billing.field_workshop_service_order__mechanic_received_datetime
+msgid "Mechanic Received Datetime"
+msgstr "Fecha/hora recepción mecánico"
+
+#. module: workshop_service_billing
+#: model:ir.model.fields,field_description:workshop_service_billing.field_workshop_service_order__mechanic_ready_datetime
+msgid "Mechanic Ready Datetime"
+msgstr "Fecha/hora listo para entrega"
+
+#. module: workshop_service_billing
+#: model:ir.model.fields,field_description:workshop_service_billing.field_workshop_service_order__payment_status
+msgid "Payment Status"
+msgstr "Estado de pago"
+
+#. module: workshop_service_billing
+#: model:ir.model.fields,field_description:workshop_service_billing.field_workshop_service_order__pre_delivery_validated
+msgid "Pre Delivery Validated"
+msgstr "Pre-entrega validada"
+
+#. module: workshop_service_billing
+#: model:ir.model.fields,field_description:workshop_service_billing.field_workshop_service_order__pre_delivery_validated_datetime
+msgid "Pre Delivery Validated Datetime"
+msgstr "Fecha/hora validación pre-entrega"
+
+#. module: workshop_service_billing
+#: model:ir.model.fields,field_description:workshop_service_billing.field_workshop_service_order__pre_delivery_issue_count
+msgid "Pre Delivery Issue Count"
+msgstr "Cantidad de incidencias pre-entrega"
+
+#. module: workshop_service_billing
+#: model:ir.model.fields,field_description:workshop_service_billing.field_workshop_service_order__pre_delivery_last_note
+msgid "Pre Delivery Last Note"
+msgstr "Última nota pre-entrega"

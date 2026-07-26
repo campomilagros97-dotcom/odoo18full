@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_moto_sign_request_tree" model="ir.ui.view">
+        <field name="name">moto.sign.request.tree</field>
+        <field name="model">moto.sign.request</field>
+        <field name="arch" type="xml">
+            <list string="Solicitudes de Firma"
+                  decoration-success="state == 'signed'"
+                  decoration-muted="state == 'cancelled'">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="signer_name"/>
+                <field name="signed_date"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'signed'"
+                       decoration-warning="state == 'pending'"
+                       decoration-danger="state == 'cancelled'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_moto_sign_request_form" model="ir.ui.view">
+        <field name="name">moto.sign.request.form</field>
+        <field name="model">moto.sign.request</field>
+        <field name="arch" type="xml">
+            <form string="Solicitud de Firma Digital">
+                <header>
+                    <button name="action_sign" string="Confirmar Firma" type="object"
+                            class="oe_highlight" invisible="state != 'pending'"/>
+                    <button name="action_cancel" string="Cancelar" type="object"
+                            class="btn-secondary" invisible="state != 'pending'"/>
+                    <button name="action_reset" string="Reiniciar" type="object"
+                            class="btn-secondary" invisible="state != 'cancelled'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="pending,signed"/>
+                </header>
+                <sheet>
+                    <div class="d-flex flex-wrap w-100 m-0">
+                        <!-- Columna Izquierda (40%): Área de Firma -->
+                        <div class="border-end pe-lg-4 mb-3" style="flex: 1 1 350px; max-width: 100%;">
+                            <div class="oe_title">
+                                <label for="name" string="Referencia"/>
+                                <h1><field name="name" readonly="1"/></h1>
+                            </div>
+                            
+                            <separator string="Firma del Cliente" class="mt-4"/>
+                            <div class="alert alert-info py-2" role="alert" invisible="state != 'pending'" style="font-size: 0.85em;">
+                                <i class="fa fa-hand-pointer-o"/> Firme en el recuadro, guarde y luego confirme.
+                            </div>
+                            
+                            <div class="o_moto_sign_pad_container mb-4">
+                                <field name="signature" widget="signature" invisible="state == 'cancelled'"/>
+                            </div>
+                            
+                            <notebook>
+                                <page string="Observaciones" name="notes">
+                                    <field name="notes" placeholder="Notas internas..."/>
+                                </page>
+                            </notebook>
+                        </div>
+
+                        <!-- Columna Derecha (60%): Detalles y Documento -->
+                        <div class="ps-lg-4" style="flex: 2 1 450px; max-width: 100%;">
+                            <group string="Información del Firmante">
+                                <group>
+                                    <field name="partner_id" readonly="state == 'signed' or context.get('default_locked_partner')"/>
+                                    <field name="signer_name" readonly="state == 'signed' or context.get('default_locked_partner')"/>
+                                    <field name="signer_ci"/>
+                                </group>
+                                <group>
+                                    <field name="signed_date"/>
+                                    <field name="res_model" invisible="1"/>
+                                    <field name="res_id" invisible="1"/>
+                                </group>
+                            </group>
+                            
+                            <separator string="Declaración / Términos y Condiciones" class="mt-4"/>
+                            <field name="document_description" readonly="state == 'signed'"
+                                   style="background: #fffde7; padding: 20px; border-radius: 8px; font-size: 1.05em; line-height: 1.6; min-height: 200px; box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);"/>
+                        </div>
+                    </div>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_moto_sign_request" model="ir.actions.act_window">
+        <field name="name">Firmas Digitales</field>
+        <field name="res_model">moto.sign.request</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_moto_sign_root"
+              name="Firmas Digitales"
+              web_icon="moto_sign,static/description/icon.png"
+              groups="base.group_user"
+              sequence="50"/>
+
+    <menuitem id="menu_moto_sign_request"
+              name="Solicitudes de Firma"
+              parent="menu_moto_sign_root"
+              action="action_moto_sign_request"
+              sequence="10"/>
+</odoo>

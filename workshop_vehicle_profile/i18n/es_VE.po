@@ -1,0 +1,138 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* workshop_vehicle_profile
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20260409\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-04-14 07:45+0000\n"
+"PO-Revision-Date: 2026-04-14 07:45+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: workshop_vehicle_profile
+#: model:ir.model.fields,field_description:workshop_vehicle_profile.field_workshop_vehicle__active
+msgid "Active"
+msgstr ""
+
+#. module: workshop_vehicle_profile
+#: model:ir.model.fields,field_description:workshop_vehicle_profile.field_workshop_vehicle__brand
+msgid "Brand"
+msgstr ""
+
+#. module: workshop_vehicle_profile
+#: model:ir.model.fields,field_description:workshop_vehicle_profile.field_workshop_vehicle__company_id
+msgid "Company"
+msgstr ""
+
+#. module: workshop_vehicle_profile
+#: model:ir.model.fields,field_description:workshop_vehicle_profile.field_workshop_vehicle__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: workshop_vehicle_profile
+#: model:ir.model.fields,field_description:workshop_vehicle_profile.field_workshop_vehicle__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: workshop_vehicle_profile
+#: model:ir.model.fields,field_description:workshop_vehicle_profile.field_workshop_vehicle__partner_id
+msgid "Customer"
+msgstr "Cliente"
+
+#. module: workshop_vehicle_profile
+#: model:ir.model.fields,field_description:workshop_vehicle_profile.field_workshop_vehicle__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: workshop_vehicle_profile
+#: model:ir.model.fields,field_description:workshop_vehicle_profile.field_workshop_vehicle__id
+msgid "ID"
+msgstr ""
+
+#. module: workshop_vehicle_profile
+#: model:ir.model.fields,field_description:workshop_vehicle_profile.field_workshop_vehicle__internal_code
+msgid "Internal Code"
+msgstr ""
+
+#. module: workshop_vehicle_profile
+#: model:ir.model.constraint,message:workshop_vehicle_profile.constraint_workshop_vehicle_workshop_vehicle_internal_code_unique
+msgid "Internal code must be unique."
+msgstr "El codigo interno debe ser unico."
+
+#. module: workshop_vehicle_profile
+#: model:ir.model.fields,field_description:workshop_vehicle_profile.field_workshop_vehicle__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: workshop_vehicle_profile
+#: model:ir.model.fields,field_description:workshop_vehicle_profile.field_workshop_vehicle__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: workshop_vehicle_profile
+#: model:ir.model.fields,field_description:workshop_vehicle_profile.field_workshop_vehicle__model
+msgid "Model"
+msgstr ""
+
+#. module: workshop_vehicle_profile
+#: model:ir.model.fields,field_description:workshop_vehicle_profile.field_workshop_vehicle__note
+msgid "Note"
+msgstr ""
+
+#. module: workshop_vehicle_profile
+#: model:ir.model.fields,field_description:workshop_vehicle_profile.field_workshop_vehicle__plate
+msgid "Plate"
+msgstr ""
+
+#. module: workshop_vehicle_profile
+#: model:ir.model.constraint,message:workshop_vehicle_profile.constraint_workshop_vehicle_workshop_vehicle_plate_unique
+msgid "Plate must be unique."
+msgstr "La placa debe ser unica."
+
+#. module: workshop_vehicle_profile
+#: model_terms:ir.ui.view,arch_db:workshop_vehicle_profile.view_workshop_vehicle_form
+msgid "Vehicle"
+msgstr "Vehiculo"
+
+#. module: workshop_vehicle_profile
+#: model:ir.actions.act_window,name:workshop_vehicle_profile.action_workshop_vehicle
+#: model:ir.ui.menu,name:workshop_vehicle_profile.menu_workshop_vehicles
+msgid "Vehicles"
+msgstr ""
+
+#. module: workshop_vehicle_profile
+#: model:ir.module.category,name:workshop_vehicle_profile.module_category_workshop
+#: model:ir.ui.menu,name:workshop_vehicle_profile.menu_workshop_root
+msgid "Workshop"
+msgstr "Taller"
+
+#. module: workshop_vehicle_profile
+#: model:res.groups,name:workshop_vehicle_profile.group_workshop_advisor
+msgid "Workshop Advisor"
+msgstr "Asesor de taller"
+
+#. module: workshop_vehicle_profile
+#: model:res.groups,name:workshop_vehicle_profile.group_workshop_manager
+msgid "Workshop Manager"
+msgstr "Gerente de taller"
+
+#. module: workshop_vehicle_profile
+#: model:res.groups,name:workshop_vehicle_profile.group_workshop_mechanic
+msgid "Workshop Mechanic"
+msgstr "Mecanico de taller"
+
+#. module: workshop_vehicle_profile
+#: model:ir.model,name:workshop_vehicle_profile.model_workshop_vehicle
+msgid "Workshop Vehicle"
+msgstr "Vehiculo de taller"
+
+#. module: workshop_vehicle_profile
+#: model:ir.model.fields,field_description:workshop_vehicle_profile.field_workshop_vehicle__year
+msgid "Year"
+msgstr ""

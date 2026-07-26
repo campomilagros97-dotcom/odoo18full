@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_workshop_profitability_wizard_form" model="ir.ui.view">
+        <field name="name">workshop.profitability.wizard.form</field>
+        <field name="model">workshop.profitability.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Costo y rentabilidad de taller">
+                <group>
+                    <field name="date_from"/>
+                    <field name="date_to"/>
+                </group>
+                <button name="action_compute" type="object" string="Calcular" class="btn-primary"/>
+                <field name="line_ids" nolabel="1">
+                    <list create="false" delete="false">
+                        <field name="order_id"/>
+                        <field name="vehicle_id"/>
+                        <field name="partner_id"/>
+                        <field name="labor_cost"/>
+                        <field name="parts_cost"/>
+                        <field name="expected_revenue"/>
+                        <field name="total_cost"/>
+                        <field name="margin"/>
+                    </list>
+                </field>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_workshop_profitability_wizard" model="ir.actions.act_window">
+        <field name="name">Costo y rentabilidad</field>
+        <field name="res_model">workshop.profitability.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+    </record>
+
+    <menuitem
+        id="menu_workshop_profitability"
+        name="Costo y rentabilidad"
+        parent="workshop_vehicle_profile.menu_workshop_root"
+        action="workshop_labor.action_workshop_profitability_wizard"
+        groups="workshop_vehicle_profile.group_workshop_manager"
+        sequence="60"
+    />
+</odoo>

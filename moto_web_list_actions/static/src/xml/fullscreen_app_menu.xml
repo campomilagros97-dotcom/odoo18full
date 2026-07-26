@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="moto_web_list_actions.FullscreenAppMenu">
+        <t t-if="state.enabled">
+            <button
+                class="btn btn-link o_nav_entry o_moto_fullscreen_apps_toggle"
+                type="button"
+                t-on-click="toggleMenu"
+                title="Aplicaciones"
+                aria-label="Aplicaciones"
+            >
+                <i class="fa fa-th-large"/>
+            </button>
+            <div
+                t-if="state.open"
+                class="o_moto_fullscreen_apps_overlay"
+                t-on-click="closeMenu"
+            >
+                <div class="o_moto_fullscreen_apps_panel" t-on-click.stop="">
+                    <div class="o_moto_fullscreen_apps_header">
+                        <h4>Aplicaciones</h4>
+                        <button
+                            class="btn btn-sm btn-secondary"
+                            type="button"
+                            t-on-click="closeMenu"
+                        >
+                            <i class="fa fa-times"/>
+                        </button>
+                    </div>
+                    <div class="o_moto_fullscreen_apps_search">
+                        <input
+                            type="text"
+                            class="form-control"
+                            placeholder="Buscar aplicación..."
+                            t-att-value="state.query"
+                            t-on-input="onSearchInput"
+                        />
+                    </div>
+                    <div class="o_moto_fullscreen_apps_grid">
+                        <t t-foreach="apps" t-as="app" t-key="app.id">
+                            <button
+                                class="o_moto_fullscreen_app_card"
+                                type="button"
+                                t-on-click="() => this.openApp(app)"
+                            >
+                                <span class="o_moto_fullscreen_app_icon" t-att-style="this.appIconStyle(app)">
+                                    <t t-if="!this.hasAppIcon(app)">
+                                        <i class="fa fa-cube"/>
+                                    </t>
+                                </span>
+                                <span class="o_moto_fullscreen_app_name" t-esc="app.name"/>
+                            </button>
+                        </t>
+                        <div t-if="!apps.length" class="o_moto_fullscreen_apps_empty">
+                            No se encontraron aplicaciones.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </t>
+</templates>

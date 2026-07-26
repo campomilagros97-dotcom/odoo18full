@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_workshop_service_order_mechanic_assigned" model="ir.rule">
+        <field name="name">Workshop Service Order: mechanic assigned orders</field>
+        <field name="model_id" ref="model_workshop_service_order"/>
+        <field name="groups" eval="[(4, ref('workshop_vehicle_profile.group_workshop_mechanic'))]"/>
+        <!-- Solo OT donde el mecánico tiene tarea asignada explícitamente (no por ser creador). -->
+        <field name="domain_force">[('task_ids.mechanic_id', '=', user.id)]</field>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="0"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
+
+    <record id="rule_workshop_task_mechanic_own" model="ir.rule">
+        <field name="name">Workshop Task: mechanic own tasks</field>
+        <field name="model_id" ref="model_workshop_service_task"/>
+        <field name="groups" eval="[(4, ref('workshop_vehicle_profile.group_workshop_mechanic'))]"/>
+        <field name="domain_force">[('mechanic_id', '=', user.id)]</field>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="0"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
+</odoo>

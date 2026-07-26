@@ -1,0 +1,20 @@
+id,name,code,type,currency_id/id,default_account_id/id,apply_igtf
+1_sale,Facturas de cliente,INV,sale,,moto_demo_data.account_puc_5111001,False
+1_purchase,Facturas de proveedores,FACTU,purchase,,moto_demo_data.account_puc_7151001,False
+1_bank,Banco,BNK1,bank,,moto_demo_data.account_puc_1113001,False
+1_general,Operaciones varias,MISCE,general,,,False
+journal_bank_national,Banco Nacional (Bs.),BNK,bank,base.VES,moto_demo_data.account_puc_110201,False
+journal_pago_movil,Pago Movil (Bs.),PMOV,bank,,moto_demo_data.account_puc_110201,False
+journal_pos_terminal,Punto de Venta (Bs.),POST,bank,base.VES,moto_demo_data.account_puc_110201,False
+journal_retention_islr,Retencion ISLR,RTISL,bank,,moto_demo_data.account_puc_110403,False
+journal_retention_iva,Retencion IVA 75%,RTIVA,bank,,moto_demo_data.account_puc_110402,False
+journal_credit_card,Tarjetas de Debito/Credito (Bs.),TDCB,bank,,moto_demo_data.account_puc_110201,False
+journal_bank_transfer,Transferencia Bancaria (Bs.),TRFB,bank,,moto_demo_data.account_puc_110201,False
+journal_bank_zelle,Zelle / PayPal ($),ZELLE,bank,base.USD,moto_demo_data.account_puc_110202,True
+1_cash,Efectivo,CSH1,cash,,moto_demo_data.account_puc_1111001,False
+journal_cash_vef,Efectivo Bolivares (Bs.),CSHB,cash,base.VES,moto_demo_data.account_puc_110101,False
+journal_cash_usd,Efectivo Dolares ($),CSHD,cash,base.USD,moto_demo_data.account_puc_110103,True
+1_caba,Traslado y acreditacion de impuestos,CABA,general,,,False
+1_exch,Diferencia de cambio,CAMBI,general,,,False
+journal_poss,Punto de venta,POSS,general,,,False
+1_inventory_valuation,Valuacion de inventario,STJ,general,,,False

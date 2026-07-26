@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_libro_ventas_pdf_template">
+        <t t-call="web.html_container">
+            <t t-call="web.internal_layout">
+                <div class="page" style="font-family: Arial, sans-serif; font-size: 10px; width: 100%;">
+                    
+                    <!-- ENCABEZADO FISCAL OBLIGATORIO -->
+                    <table style="width: 100%; border-bottom: 2px solid #000; margin-bottom: 15px;">
+                        <tr>
+                            <td style="width: 50%;">
+                                <strong style="font-size: 14px;"><t t-esc="res_company.name.upper()"/></strong><br/>
+                                <strong>RIF:</strong> <t t-esc="res_company.vat"/><br/>
+                                <strong>Domicilio Fiscal:</strong> <t t-esc="res_company.street or ''"/> <t t-esc="res_company.city or ''"/>
+                            </td>
+                            <td style="width: 50%; text-align: right; vertical-align: top;">
+                                <strong style="font-size: 12px;">LIBRO DE VENTAS FISCAL</strong><br/>
+                                <strong>Período Fiscal:</strong> <t t-esc="context.get('date_from')"/> al <t t-esc="context.get('date_to')"/>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- TABLA TAXATIVA DEL SENIAT -->
+                    <table class="table table-sm table-bordered" style="width: 100%; border: 1px solid #ddd; border-collapse: collapse;">
+                        <thead>
+                            <tr style="background-color: #f2f2f2; text-align: center; font-weight: bold;">
+                                <th style="border: 1px solid #ddd;">Op.</th>
+                                <th style="border: 1px solid #ddd;">Fecha</th>
+                                <th style="border: 1px solid #ddd;">RIF</th>
+                                <th style="border: 1px solid #ddd;">Razón Social</th>
+                                <th style="border: 1px solid #ddd;">Nro. Factura</th>
+                                <th style="border: 1px solid #ddd;">Nro. Control</th>
+                                <th style="border: 1px solid #ddd;">Máq. Fiscal</th>
+                                <th style="border: 1px solid #ddd;">Total con IVA</th>
+                                <th style="border: 1px solid #ddd;">Exento</th>
+                                <th style="border: 1px solid #ddd;">Base (16%)</th>
+                                <th style="border: 1px solid #ddd;">Monto IVA</th>
+                                <th style="border: 1px solid #ddd;">IVA Retenido</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Buscamos las facturas enviadas por el asistente -->
+                            <t t-set="idx" t-value="1"/>
+                            <t t-set="total_con_iva" t-value="0.0"/>
+                            <t t-set="total_exento" t-value="0.0"/>
+                            <t t-set="total_base" t-value="0.0"/>
+                            <t t-set="total_iva" t-value="0.0"/>
+                            <t t-set="total_retenido" t-value="0.0"/>
+
+                                                        <!-- CAMBIADO: Usamos "docs" directamente en lugar de data.get('ids') -->
+                            <t t-if="docs">
+                                <t t-foreach="docs" t-as="inv">
+                                    <t t-set="signo" t-value="-1 if inv.move_type in ['out_refund', 'in_refund'] else 1"/>
+                                    <t t-set="exento_linea" t-value="sum(line.price_subtotal for line in inv.invoice_line_ids if not line.tax_ids)"/>
+
+                                    
+                                    <tr>
+                                        <td style="text-align: center; border: 1px solid #ddd;"><t t-esc="idx"/></td>
+                                        <td style="text-align: center; border: 1px solid #ddd;"><t t-esc="inv.invoice_date"/></td>
+                                        <td style="text-align: center; border: 1px solid #ddd;"><t t-esc="inv.partner_id.vat or 'N/A'"/></td>
+                                        <td style="border: 1px solid #ddd;"><t t-esc="inv.partner_id.name[:25]"/></td>
+                                        <td style="text-align: center; border: 1px solid #ddd;"><t t-esc="inv.name if inv.move_type == 'out_invoice' else ''"/></td>
+                                        <td style="text-align: center; border: 1px solid #ddd;"><t t-esc="inv.nro_control or 'N/A'"/></td>
+                                        <td style="text-align: center; border: 1px solid #ddd;"><t t-esc="inv.fiscal_serial_machine or 'N/A'"/></td>
+                                        
+                                        <!-- Montos Operables Numéricos con Formato Venezuela -->
+                                        <td style="text-align: right; border: 1px solid #ddd;"><t t-esc="'{0:,.2f}'.format(inv.amount_total * signo)"/></td>
+                                        <td style="text-align: right; border: 1px solid #ddd;"><t t-esc="'{0:,.2f}'.format(exento_linea * signo)"/></td>
+                                        <td style="text-align: right; border: 1px solid #ddd;"><t t-esc="'{0:,.2f}'.format((inv.amount_untaxed - exento_linea) * signo)"/></td>
+                                        <td style="text-align: right; border: 1px solid #ddd;"><t t-esc="'{0:,.2f}'.format(inv.amount_tax * signo)"/></td>
+                                        <td style="text-align: right; border: 1px solid #ddd;"><t t-esc="'{0:,.2f}'.format(getattr(inv, 'l10n_ve_monto_retencion_iva', 0.0) * signo)"/></td>
+                                    </tr>
+                                    
+                                    <!-- Acumuladores de Totales -->
+                                    <t t-set="total_con_iva" t-value="total_con_iva + (inv.amount_total * signo)"/>
+                                    <t t-set="total_exento" t-value="total_exento + (exento_linea * signo)"/>
+                                    <t t-set="total_base" t-value="total_base + ((inv.amount_untaxed - exento_linea) * signo)"/>
+                                    <t t-set="total_iva" t-value="total_iva + (inv.amount_tax * signo)"/>
+                                    <t t-set="total_retenido" t-value="total_retenido + (getattr(inv, 'l10n_ve_monto_retencion_iva', 0.0) * signo)"/>
+                                    <t t-set="idx" t-value="idx + 1"/>
+                                </t>
+                            </t>
+                            <t t-else="">
+                                <tr>
+                                    <td colspan="12" style="text-align: center; font-weight: bold; padding: 15px; border: 1px solid #ddd;">
+                                        *** SIN OPERACIONES FISCALES EN EL PERÍODO SELECCIONADO ***
+                                    </td>
+                                </tr>
+                            </t>
+                            
+                            <!-- FILA DE TOTALES GENERALES DEL MES -->
+                            <tr style="background-color: #e6e6e6; font-weight: bold; text-align: right;">
+                                <td colspan="7" style="text-align: center; border: 1px solid #ddd;">TOTALES GENERALES:</td>
+                                <td style="border: 1px solid #ddd;"><t t-esc="'{0:,.2f}'.format(total_con_iva)"/></td>
+                                <td style="border: 1px solid #ddd;"><t t-esc="'{0:,.2f}'.format(total_exento)"/></td>
+                                <td style="border: 1px solid #ddd;"><t t-esc="'{0:,.2f}'.format(total_base)"/></td>
+                                <td style="border: 1px solid #ddd;"><t t-esc="'{0:,.2f}'.format(total_iva)"/></td>
+                                <td style="border: 1px solid #ddd;"><t t-esc="'{0:,.2f}'.format(total_retenido)"/></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

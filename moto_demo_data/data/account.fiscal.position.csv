@@ -1,0 +1,5 @@
+id,name,note,country_id:id
+fiscal_position_ordinario,Contribuyente Ordinario,Sujeto al IVA estándar del 16%.,base.ve
+fiscal_position_especial,Contribuyente Especial (Agente Retención),Sujeto que debe retener IVA e ISLR.,base.ve
+fiscal_position_exento,Sujeto Exento / Exonerado,Sujeto que no paga IVA por ley o decreto.,base.ve
+fiscal_position_export,Exportación,Ventas fuera del territorio nacional (Tasa 0%).,

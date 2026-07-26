@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Menú de Firmas Digitales dentro de Ventas -->
+    <menuitem id="menu_moto_sign_sale"
+              name="Firmas Digitales"
+              parent="sale.sale_menu_root"
+              action="moto_sign.action_moto_sign_request"
+              sequence="50"/>
+</odoo>

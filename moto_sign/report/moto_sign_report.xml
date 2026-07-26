@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Sequence for sign requests -->
+    <record id="seq_moto_sign_request" model="ir.sequence">
+        <field name="name">Firma Digital</field>
+        <field name="code">moto.sign.request</field>
+        <field name="prefix">SIGN-</field>
+        <field name="padding">4</field>
+    </record>
+
+    <!-- Report: Signed document PDF -->
+    <record id="action_report_moto_sign" model="ir.actions.report">
+        <field name="name">Documento Firmado (PDF)</field>
+        <field name="model">moto.sign.request</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">moto_sign.report_signed_document</field>
+        <field name="report_file">moto_sign.report_signed_document</field>
+        <field name="binding_model_id" ref="model_moto_sign_request"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_signed_document">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <t t-foreach="docs" t-as="doc">
+                    <div class="page" style="font-family: Arial, sans-serif;">
+                        <h2 class="text-center" style="border-bottom: 2px solid #333; padding-bottom: 10px;">
+                            Constancia de Firma Digital
+                        </h2>
+                        <br/>
+                        <table class="table table-bordered">
+                            <tr>
+                                <td style="width: 30%; font-weight: bold; background: #f5f5f5;">Referencia</td>
+                                <td><t t-esc="doc.name"/></td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: bold; background: #f5f5f5;">Firmante</td>
+                                <td><t t-esc="doc.signer_name or doc.partner_id.name"/></td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: bold; background: #f5f5f5;">Cédula / RIF</td>
+                                <td><t t-esc="doc.signer_ci or 'N/A'"/></td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: bold; background: #f5f5f5;">Fecha de Firma</td>
+                                <td><t t-esc="doc.signed_date" t-options='{"widget": "datetime"}'/></td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: bold; background: #f5f5f5;">Estado</td>
+                                <td>
+                                    <span t-if="doc.state == 'signed'" style="color: green; font-weight: bold;">✅ FIRMADO</span>
+                                    <span t-elif="doc.state == 'pending'" style="color: orange;">⏳ Pendiente</span>
+                                    <span t-else="" style="color: red;">❌ Cancelado</span>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <h4 style="margin-top: 30px;">Declaración</h4>
+                        <div style="background: #fffde7; padding: 15px; border: 1px solid #ddd; border-radius: 5px; line-height: 1.8;">
+                            <t t-esc="doc.document_description"/>
+                        </div>
+
+                        <div style="margin-top: 40px; text-align: center;">
+                            <t t-if="doc.signature">
+                                <p style="margin-bottom: 5px; color: #666;">Firma Digital:</p>
+                                <img t-att-src="image_data_uri(doc.signature)"
+                                     style="max-width: 350px; border: 1px solid #ccc; border-radius: 5px;" alt="Firma"/>
+                            </t>
+                            <t t-else="">
+                                <p style="color: red;">— Sin firma capturada —</p>
+                            </t>
+                        </div>
+
+                        <div style="margin-top: 50px; text-align: center; color: #aaa; font-size: 0.85em;">
+                            Documento generado electrónicamente por Andes Moto ERP.
+                            La firma digital capturada tiene carácter de aceptación y conformidad.
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

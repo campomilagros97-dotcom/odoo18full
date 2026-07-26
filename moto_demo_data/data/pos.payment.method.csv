@@ -1,0 +1,9 @@
+id,name,journal_id/id
+pos_method_cash_vef,Efectivo Bolívares (PdV),moto_demo_data.journal_cash_vef
+pos_method_cash_usd,Efectivo Dólares (PdV),moto_demo_data.journal_cash_usd
+pos_method_pago_movil,Pago Móvil (PdV),moto_demo_data.journal_pago_movil
+pos_method_zelle,Zelle / PayPal (PdV),moto_demo_data.journal_bank_zelle
+pos_method_pos_terminal,Punto de Venta (PdV),moto_demo_data.journal_pos_terminal
+pos_method_credit_card,Tarjeta de Crédito (Visa/Master),moto_demo_data.journal_credit_card
+pos_method_bank_transfer,Transferencia Bancaria,moto_demo_data.journal_bank_transfer
+pos_method_retention_iva,Retención IVA,moto_demo_data.journal_retention_iva

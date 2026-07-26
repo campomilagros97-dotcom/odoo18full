@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_workshop_service_order_form_accounting" model="ir.ui.view">
+        <field name="name">workshop.service.order.form.accounting</field>
+        <field name="model">workshop.service.order</field>
+        <field name="inherit_id" ref="workshop_service_order.view_workshop_service_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/header" position="inside">
+                <button
+                    name="action_open_create_sale_wizard"
+                    type="object"
+                    string="Crear orden de venta"
+                    class="btn-secondary"
+                    invisible="state == 'cancelled'"
+                    groups="workshop_vehicle_profile.group_workshop_manager,workshop_vehicle_profile.group_workshop_advisor"
+                />
+                <button
+                    name="action_open_new_purchase_order"
+                    type="object"
+                    string="Nueva orden de compra"
+                    class="btn-secondary"
+                    invisible="state == 'cancelled'"
+                    groups="workshop_vehicle_profile.group_workshop_manager,workshop_vehicle_profile.group_workshop_advisor"
+                />
+            </xpath>
+
+            <xpath expr="//form/sheet" position="inside">
+                <div class="oe_button_box" name="button_box">
+                    <button
+                        name="action_view_sale_order"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-shopping-cart"
+                        groups="workshop_vehicle_profile.group_workshop_manager,workshop_vehicle_profile.group_workshop_advisor"
+                    >
+                        <field name="sale_order_count" string="Orden de venta" widget="statinfo"/>
+                    </button>
+                    <button
+                        name="action_view_customer_invoices"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-file-text-o"
+                        groups="workshop_vehicle_profile.group_workshop_manager,workshop_vehicle_profile.group_workshop_advisor"
+                    >
+                        <field name="customer_invoice_count" string="Facturas de cliente" widget="statinfo"/>
+                    </button>
+                    <button
+                        name="action_view_customer_payments"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-money"
+                        groups="workshop_vehicle_profile.group_workshop_manager,workshop_vehicle_profile.group_workshop_advisor"
+                    >
+                        <field name="customer_payment_count" string="Pagos de cliente" widget="statinfo"/>
+                    </button>
+                    <button
+                        name="action_view_purchase_orders"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-truck"
+                        groups="workshop_vehicle_profile.group_workshop_manager,workshop_vehicle_profile.group_workshop_advisor"
+                    >
+                        <field name="purchase_order_count" string="Órdenes de compra" widget="statinfo"/>
+                    </button>
+                    <button
+                        name="action_view_vendor_bills"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-file-text"
+                        groups="workshop_vehicle_profile.group_workshop_manager,workshop_vehicle_profile.group_workshop_advisor"
+                    >
+                        <field name="vendor_bill_count" string="Facturas de proveedor" widget="statinfo"/>
+                    </button>
+                    <button
+                        name="action_view_vendor_payments"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-credit-card"
+                        groups="workshop_vehicle_profile.group_workshop_manager,workshop_vehicle_profile.group_workshop_advisor"
+                    >
+                        <field name="vendor_payment_count" string="Pagos a proveedor" widget="statinfo"/>
+                    </button>
+                </div>
+            </xpath>
+
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="sale_order_id" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

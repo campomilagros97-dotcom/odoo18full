@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="moto_sign.SignaturePadField" owl="1">
+        <div class="o_signature_pad w-100">
+            <t t-if="!props.readonly">
+                <div style="border: 2px solid #343a40; border-radius: 8px; overflow: hidden; background: #fff;">
+                    <canvas t-ref="canvas" style="width: 100%; cursor: crosshair; display: block;"/>
+                </div>
+                <div class="d-flex gap-2 mt-2">
+                    <button type="button" class="btn btn-outline-secondary btn-sm" t-on-click="clearCanvas">
+                        <i class="fa fa-eraser"/> Borrar
+                    </button>
+                    <button type="button" class="btn btn-success btn-sm" t-on-click="saveSignature" t-att-disabled="state.isEmpty">
+                        <i class="fa fa-check"/> Guardar Firma
+                    </button>
+                </div>
+            </t>
+            <t t-if="props.readonly and props.value">
+                <img t-att-src="'data:image/png;base64,' + props.value"
+                     style="max-width: 300px; border: 1px solid #ddd; border-radius: 4px;" alt="Firma"/>
+            </t>
+        </div>
+    </t>
+</templates>

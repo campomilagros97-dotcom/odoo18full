@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_workshop_parts_line_mechanic_assigned_orders" model="ir.rule">
+        <field name="name">Workshop Parts: mechanic assigned orders</field>
+        <field name="model_id" ref="model_workshop_parts_consumption_line"/>
+        <field name="groups" eval="[(4, ref('workshop_vehicle_profile.group_workshop_mechanic'))]"/>
+        <!-- Solo consumos de OT donde el mecánico tiene al menos una tarea asignada. -->
+        <field name="domain_force">[('order_id.task_ids.mechanic_id', '=', user.id)]</field>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="1"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
+</odoo>

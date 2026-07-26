@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ARCHIVO AISLADO EXCLUSIVO PARA EL BOTÓN DE IMPRESIÓN EN 80MM -->
+    <record id="view_move_form_inherit_only_print_button" model="ir.ui.view">
+        <field name="name">account.move.form.inherit.only.print.button</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            
+            <xpath expr="//header" position="inside">
+                <!-- Inyectamos el campo relacional del panel para evaluar la visibilidad en Odoo 18 -->
+                <field name="l10n_ve_metodo_emision" invisible="1"/>
+                
+                <!-- 👇 CORREGIDO: El botón azul de 80mm se oculta si el panel NO está en formato_libre 👇 -->
+                <button name="action_send_to_proxy_80mm" 
+                        string="Imprimir Comprobante 80mm" 
+                        type="object" 
+                        class="btn btn-primary" 
+                        icon="fa-print"
+                        invisible="state != 'posted' or l10n_ve_metodo_emision != 'formato_libre'"
+                        style="background-color: #007bff; border-color: #007bff; font-weight: bold;"/>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

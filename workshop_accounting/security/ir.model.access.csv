@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_workshop_create_sale_order_wizard_manager,workshop.create.sale.order.wizard.manager,model_workshop_create_sale_order_wizard,workshop_vehicle_profile.group_workshop_manager,1,1,1,1
+access_workshop_create_sale_order_wizard_advisor,workshop.create.sale.order.wizard.advisor,model_workshop_create_sale_order_wizard,workshop_vehicle_profile.group_workshop_advisor,1,1,1,1

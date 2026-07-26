@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 1. DEFINICIÓN DE LA VENTANA EMERGENTE -->
+    <record id="view_reporte_contable_ve_wizard_form" model="ir.ui.view">
+        <field name="name">reporte.contable.ve.wizard.form</field>
+        <field name="model">reporte.contable.ve.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Generar Reportes Contables y Fiscales (SENIAT)">
+                <div class="alert alert-info" role="alert" style="margin-bottom: 15px;">
+                    <i class="fa fa-info-circle"></i> Seleccione el período fiscal y el tipo de informe. Los libros de IVA se emitirán en formato <strong>PDF Legal no modificable</strong>.
+                </div>
+                <group>
+                    <group string="Período Fiscal">
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                    </group>
+                    <group string="Configuración de Salida">
+                        <!-- Presenta todas las opciones inyectadas desde el backend de Python -->
+                        <field name="tipo_reporte" widget="radio"/>
+                        <field name="company_id" groups="base.group_multi_company" options="{'no_create': True, 'no_open': True}"/>
+                    </group>
+                </group>
+                <footer>
+                    <!-- Botón de Auditoría en Pantalla (Verde) -->
+                    <button name="action_ver_vista_previa" 
+                            string="Ver Vista Previa" 
+                            type="object" 
+                            class="btn-success" 
+                            icon="fa-eye"/>
+
+                    <!-- BOTÓN DINÁMICO 1: Aparece solo para los Libros Legales del SENIAT (Rojo/Impresión PDF) -->
+                    <button name="action_exportar_excel" 
+                            string="Imprimir Libro Legal (PDF)" 
+                            type="object" 
+                            class="btn-danger" 
+                            icon="fa-print"
+                            invisible="tipo_reporte not in ['libro_ventas', 'libro_compras']"/>
+
+                    <!-- BOTÓN DINÁMICO 2: Actúa automáticamente para CxC, CxP, Balance y Ganancias y Pérdidas (Azul/Excel) -->
+                    <button name="action_exportar_excel" 
+                            string="Descargar Reporte Excel" 
+                            type="object" 
+                            class="btn-primary" 
+                            icon="fa-download"
+                            invisible="tipo_reporte in ['libro_ventas', 'libro_compras']"/>
+
+                    <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- 2. ACCIÓN QUE INVOCA LA APERTURA DEL POP-UP -->
+    <record id="action_reporte_contable_ve_wizard" model="ir.actions.act_window">
+        <field name="name">Centro de Reportes Venezuela</field>
+        <field name="res_model">reporte.contable.ve.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- 3. INYECCIÓN DE LOS MENÚS EN LA BARRA SUPERIOR -->
+    <menuitem id="menu_root_informes_fiscales_ve" 
+              name="Informes SENIAT" 
+              parent="account.menu_finance" 
+              sequence="80"/>
+
+    <menuitem id="menu_ejecutar_reporte_wizard_ve" 
+              name="Descargar Libros e Informes" 
+              parent="menu_root_informes_fiscales_ve" 
+              action="action_reporte_contable_ve_wizard" 
+              sequence="1"/>
+</odoo>

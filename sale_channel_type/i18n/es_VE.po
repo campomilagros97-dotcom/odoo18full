@@ -1,0 +1,159 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* sale_channel_type
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20260409\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-04-14 07:45+0000\n"
+"PO-Revision-Date: 2026-04-14 07:45+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: sale_channel_type
+#: model:ir.model.fields,field_description:sale_channel_type.field_sale_order__sale_type
+#: model:ir.model.fields,field_description:sale_channel_type.field_stock_move__sale_type
+msgid "Channel"
+msgstr "Canal"
+
+#. module: sale_channel_type
+#. odoo-python
+#: code:addons/sale_channel_type/models/channel_profitability_wizard.py:0
+#: model:ir.actions.act_window,name:sale_channel_type.action_sale_channel_profitability_wizard
+#: model:ir.ui.menu,name:sale_channel_type.menu_sale_channel_profitability
+#: model_terms:ir.ui.view,arch_db:sale_channel_type.view_sale_channel_profitability_wizard_form
+msgid "Channel Profitability"
+msgstr "Rentabilidad por canal"
+
+#. module: sale_channel_type
+#: model_terms:ir.ui.view,arch_db:sale_channel_type.view_sale_channel_profitability_wizard_form
+msgid "Compute"
+msgstr "Calcular"
+
+#. module: sale_channel_type
+#: model:ir.model.fields,field_description:sale_channel_type.field_sale_channel_profitability_line__create_uid
+#: model:ir.model.fields,field_description:sale_channel_type.field_sale_channel_profitability_wizard__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: sale_channel_type
+#: model:ir.model.fields,field_description:sale_channel_type.field_sale_channel_profitability_line__create_date
+#: model:ir.model.fields,field_description:sale_channel_type.field_sale_channel_profitability_wizard__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: sale_channel_type
+#: model:ir.model.fields,field_description:sale_channel_type.field_sale_channel_profitability_wizard__date_from
+msgid "Date From"
+msgstr ""
+
+#. module: sale_channel_type
+#: model:ir.model.fields,field_description:sale_channel_type.field_sale_channel_profitability_wizard__date_to
+msgid "Date To"
+msgstr ""
+
+#. module: sale_channel_type
+#: model:ir.model.fields,field_description:sale_channel_type.field_sale_channel_profitability_line__display_name
+#: model:ir.model.fields,field_description:sale_channel_type.field_sale_channel_profitability_wizard__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: sale_channel_type
+#: model:ir.model.fields,field_description:sale_channel_type.field_sale_channel_profitability_line__estimated_cost
+msgid "Estimated Cost"
+msgstr ""
+
+#. module: sale_channel_type
+#: model:ir.model.fields,field_description:sale_channel_type.field_sale_channel_profitability_line__id
+#: model:ir.model.fields,field_description:sale_channel_type.field_sale_channel_profitability_wizard__id
+msgid "ID"
+msgstr ""
+
+#. module: sale_channel_type
+#: model:ir.model.fields,field_description:sale_channel_type.field_sale_channel_profitability_line__write_uid
+#: model:ir.model.fields,field_description:sale_channel_type.field_sale_channel_profitability_wizard__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: sale_channel_type
+#: model:ir.model.fields,field_description:sale_channel_type.field_sale_channel_profitability_line__write_date
+#: model:ir.model.fields,field_description:sale_channel_type.field_sale_channel_profitability_wizard__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: sale_channel_type
+#: model:ir.model.fields,field_description:sale_channel_type.field_sale_channel_profitability_wizard__line_ids
+msgid "Lines"
+msgstr "Lineas"
+
+#. module: sale_channel_type
+#: model:ir.model.fields,field_description:sale_channel_type.field_sale_channel_profitability_line__margin
+msgid "Margin"
+msgstr ""
+
+#. module: sale_channel_type
+#: model:ir.model.fields,field_description:sale_channel_type.field_sale_channel_profitability_line__margin_pct
+msgid "Margin Pct"
+msgstr ""
+
+#. module: sale_channel_type
+#: model:ir.model.fields,field_description:sale_channel_type.field_sale_channel_profitability_line__orders_count
+msgid "Orders Count"
+msgstr ""
+
+#. module: sale_channel_type
+#: model:ir.model.fields,field_description:sale_channel_type.field_sale_channel_profitability_line__revenue
+msgid "Revenue"
+msgstr ""
+
+#. module: sale_channel_type
+#: model:ir.model,name:sale_channel_type.model_sale_channel_profitability_line
+msgid "Sale Channel Profitability Line"
+msgstr "Linea de rentabilidad por canal de venta"
+
+#. module: sale_channel_type
+#: model:ir.model,name:sale_channel_type.model_sale_channel_profitability_wizard
+msgid "Sale Channel Profitability Wizard"
+msgstr "Asistente de rentabilidad por canal de venta"
+
+#. module: sale_channel_type
+#: model:ir.model.fields,field_description:sale_channel_type.field_sale_channel_profitability_line__sale_type
+msgid "Sale Type"
+msgstr ""
+
+#. module: sale_channel_type
+#: model:ir.model,name:sale_channel_type.model_sale_order
+msgid "Sales Order"
+msgstr "Orden de venta"
+
+#. module: sale_channel_type
+#: model:ir.model.fields,field_description:sale_channel_type.field_sale_channel_profitability_line__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: sale_channel_type
+#: model:ir.model,name:sale_channel_type.model_stock_move
+msgid "Stock Move"
+msgstr "Movimiento de stock"
+
+#. module: sale_channel_type
+#: model:ir.model.fields.selection,name:sale_channel_type.selection__sale_channel_profitability_line__sale_type__store
+#: model:ir.model.fields.selection,name:sale_channel_type.selection__sale_order__sale_type__store
+msgid "Store"
+msgstr "Tienda"
+
+#. module: sale_channel_type
+#: model:ir.model.fields,field_description:sale_channel_type.field_sale_channel_profitability_line__wizard_id
+msgid "Wizard"
+msgstr ""
+
+#. module: sale_channel_type
+#: model:ir.model.fields.selection,name:sale_channel_type.selection__sale_channel_profitability_line__sale_type__workshop
+#: model:ir.model.fields.selection,name:sale_channel_type.selection__sale_order__sale_type__workshop
+msgid "Workshop"
+msgstr "Taller"

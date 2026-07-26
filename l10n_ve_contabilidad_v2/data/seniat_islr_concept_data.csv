@@ -1,0 +1,6 @@
+id,name,code,withholding_p_natural,withholding_p_juridica,base_percent
+islr_honorarios,Honorarios Profesionales (Sub-Total),01,3.0,5.0,100.0
+islr_arrendamiento,Arrendamiento de Inmuebles,02,3.0,5.0,100.0
+islr_fletes,Fletes y Transporte Nacional,03,1.0,3.0,100.0
+islr_publicidad,Publicidad y Propaganda,04,3.0,5.0,100.0
+islr_ejecucion_obras,Ejecución de Obras y Servicios,05,1.0,2.0,100.0

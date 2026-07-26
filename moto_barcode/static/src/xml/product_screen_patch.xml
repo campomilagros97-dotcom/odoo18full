@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <!-- Inyectar botón en la barra de control del PDV 
+    <t t-name="moto_barcode.ProductScreen" t-inherit="point_of_sale.ProductScreen" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('subpads')]" position="before">
+            <div class="moto-camera-control d-flex mb-2">
+                <button class="btn btn-secondary btn-lg flex-fill" t-on-click="openCameraScanner" title="Abrir Cámara">
+                    <i class="fa fa-camera me-2"/> Abrir Cámara
+                </button>
+            </div>
+          
+            <CameraScannerPopup t-if="cameraState.isVisible" isActive="cameraState.isVisible" onClose="() => cameraState.isVisible = false"/>
+        </xpath>
+    </t> Inyectamos el componente flotante -->
+</templates>

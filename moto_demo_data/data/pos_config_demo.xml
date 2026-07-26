@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="pos_config_moto_shop" model="pos.config">
+        <field name="name">Moto ERP Shop (VES)</field>
+        <field name="payment_method_ids" eval="[
+            (4, ref('pos_method_cash_vef')),
+            (4, ref('pos_method_pago_movil')),
+            (4, ref('pos_method_pos_terminal')),
+            (4, ref('pos_method_cash_usd')),
+            (4, ref('pos_method_zelle'))
+        ]"/>
+        <field name="limit_categories" eval="True"/>
+        <field name="iface_available_categ_ids" eval="[
+            (4, ref('pos_category_repuestos')),
+            (4, ref('pos_category_servicio')),
+            (4, ref('pos_category_lubricantes')),
+            (4, ref('pos_category_accesorios'))
+        ]"/>
+        <field name="igtf_tax_id" ref="moto_demo_data.tax_igtf_3_sale"/>
+    </record>
+</odoo>

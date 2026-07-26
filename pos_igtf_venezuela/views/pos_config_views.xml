@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Heredamos de la vista nativa del formulario de ajustes de la caja -->
+    <record id="pos_config_view_form_inherit_igtf" model="ir.ui.view">
+        <field name="name">pos.config.form.inherit.igtf</field>
+        <field name="model">pos.config</field>
+        <field name="inherit_id" ref="point_of_sale.pos_config_view_form"/>
+        <field name="arch" type="xml">
+            <!-- Inyeccion nativa usando el componente reactivo <setting> de la V18 -->
+            <xpath expr="//div[hasclass('o_settings_container')]" position="inside">
+                <setting string="Fiscalidad Venezolana (IGTF)" help="Seleccione el impuesto de IGTF (3%) para aplicar en pagos USD.">
+                    <field name="igtf_tax_id" context="{'default_type_tax_use': 'sale'}"/>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+       <!-- Los diarios han sido movidos a __init__.py (pre_init_hook) 
+            para evitar bloqueos de validación en Odoo 18 -->
+    </data>
+</odoo>

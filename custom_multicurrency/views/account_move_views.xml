@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- 1. VISTA DE FACTURACIÓN Y CONTABILIDAD -->
+    <record id="view_move_form_inherit_multicurrency" model="ir.ui.view">
+        <field name="name">account.move.form.inherit.multicurrency</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/div[hasclass('oe_title')]" position="before">
+                <div class="o_row mb16" invisible="move_type not in ('out_invoice', 'out_refund', 'in_invoice', 'in_refund')">
+                    <span class="fw-bold me-2">Tasa Aplicada:</span>
+                    <field name="tipo_tasa_aplicada" widget="selection" class="oe_inline fw-bold text-primary"/>
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='invoice_line_ids']//field[@name='price_unit']" position="after">
+                <field name="precio_equivalente_linea" string="Precio Eq. USD" readonly="1" force_save="1" class="fw-bold text-success"/>
+            </xpath>
+            <xpath expr="//field[@name='tax_totals']" position="after">
+                <div class="mt16 p-3 bg-light border rounded text-center mx-auto" style="width: 100%; max-width: 320px; display: block; clear: both;" invisible="move_type not in ('out_invoice', 'out_refund', 'in_invoice', 'in_refund')">
+                    <div class="d-flex justify-content-between align-items-center mb-2 px-2">
+                        <span class="fw-bold text-muted me-3">Equivalente BCV:</span>
+                        <h5 class="m-0 text-primary fw-bold"><field name="total_eq_usd" readonly="1"/> USD</h5>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center px-2" style="border-top: 1px dashed #ddd; padding-top: 8px;">
+                        <span class="fw-bold text-muted me-3">Equivalente P2P:</span>
+                        <h5 class="m-0 text-success fw-bold"><field name="total_eq_usdt" readonly="1"/> USDT</h5>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- 2. VISTA DE VENTAS (AÑADIDA COLUMNA PRECIO EQ. USD QUE FALTABA) -->
+    <record id="view_order_form_inherit_multicurrency" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.multicurrency</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/div[hasclass('oe_title')]" position="before">
+                <div class="o_row mb16">
+                    <span class="fw-bold me-2">Tasa Aplicada:</span>
+                    <field name="tipo_tasa_aplicada" widget="selection" class="oe_inline fw-bold text-primary"/>
+                </div>
+            </xpath>
+            <!-- SE INYECTA LA COLUMNA INTERACTIVA EN LA GRILLA DE VENTAS -->
+            <xpath expr="//field[@name='order_line']//field[@name='price_unit']" position="after">
+                <field name="precio_equivalente_linea" string="Precio Eq. USD" readonly="1" force_save="1" class="fw-bold text-success"/>
+            </xpath>
+            <xpath expr="//field[@name='tax_totals']" position="after">
+                <div class="mt16 p-3 bg-light border rounded text-center mx-auto" style="width: 100%; max-width: 320px; display: block; clear: both;">
+                    <div class="d-flex justify-content-between align-items-center mb-2 px-2">
+                        <span class="fw-bold text-muted me-3">Equivalente BCV:</span>
+                        <h5 class="m-0 text-primary fw-bold"><field name="total_eq_usd" readonly="1"/> USD</h5>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center px-2" style="border-top: 1px dashed #ddd; padding-top: 8px;">
+                        <span class="fw-bold text-muted me-3">Equivalente P2P:</span>
+                        <h5 class="m-0 text-success fw-bold"><field name="total_eq_usdt" readonly="1"/> USDT</h5>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- 3. VISTA DE COMPRAS DENTRO DE ACCOUNT_MOVE_VIEWS.XML -->
+    <record id="purchase_order_form_inherit_multicurrency" model="ir.ui.view">
+        <field name="name">purchase.order.form.inherit.multicurrency</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/div[hasclass('oe_title')]" position="before">
+                <div class="o_row mb16">
+                    <span class="fw-bold me-2">Tasa Aplicada:</span>
+                    <field name="tipo_tasa_aplicada" widget="selection" class="oe_inline fw-bold text-primary"/>
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='order_line']//field[@name='price_unit']" position="after">
+                <!-- Se cambió a precio_usd_editable para emparejar con tu código Python -->
+                <field name="precio_usd_editable" string="Precio Eq. USD" readonly="0" force_save="1" class="fw-bold text-success"/>
+            </xpath>
+            <xpath expr="//field[@name='tax_totals']" position="after">
+                <div class="mt16 p-3 bg-light border rounded text-center mx-auto" style="width: 100%; max-width: 320px; display: block; clear: both;">
+                    <div class="d-flex justify-content-between align-items-center mb-2 px-2">
+                        <span class="fw-bold text-muted me-3">Equivalente BCV:</span>
+                        <h5 class="m-0 text-primary fw-bold"><field name="total_eq_usd" readonly="1"/> USD</h5>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center px-2" style="border-top: 1px dashed #ddd; padding-top: 8px;">
+                        <span class="fw-bold text-muted me-3">Equivalente P2P:</span>
+                        <h5 class="m-0 text-success fw-bold"><field name="total_eq_usdt" readonly="1"/> USDT</h5>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+
+    <!-- 4. EQUIVALENCIA SIMÉTRICA DUAL EN LA FICHA DEL PRODUCTO (CAUCHOS)        -->
+    <record id="product_template_form_view_inherit_multicurrency" model="ir.ui.view">
+        <field name="name">product.template.form.inherit.multicurrency</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <!-- SECCIÓN A: Inyección Dual justo debajo de tu 'Precio de venta' -->
+            <xpath expr="//field[@name='list_price']" position="after">
+                <div class="o_row mt-1 gap-2" style="display: flex; align-items: center; font-size: 12px; clear: both;">
+                    <!-- Se eliminaron los readonly para permitir edición libre en ambos campos -->
+                    <span class="text-primary fw-bold">BCV: <field name="precio_bcv_usd" class="oe_inline"/> USD</span>
+                    <span class="text-muted">|</span>
+                    <span class="text-success fw-bold">P2P: <field name="precio_p2p_usdt" class="oe_inline"/> USDT</span>
+                </div>
+            </xpath>
+
+            <!-- SECCIÓN B: Inyección Dual justo debajo de tu 'Costo' -->
+            <xpath expr="//field[@name='standard_price']" position="after">
+                <div class="o_row mt-1 gap-2" style="display: flex; align-items: center; font-size: 12px; clear: both;">
+                    <!-- Se eliminaron los readonly para permitir edición libre en ambos campos -->
+                    <span class="text-primary fw-bold">BCV: <field name="costo_bcv_usd" class="oe_inline"/> USD</span>
+                    <span class="text-muted">|</span>
+                    <span class="text-success fw-bold">P2P: <field name="costo_p2p_usdt" class="oe_inline"/> USDT</span>
+                </div>
+            </xpath>
+        </field>
+    </record>
+  </odoo>  

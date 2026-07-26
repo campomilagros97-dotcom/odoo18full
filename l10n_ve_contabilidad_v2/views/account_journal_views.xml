@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- HERENCIA DE VISTA NATIVA ODOO 18 PARA EL DIARIO (UNIFICADO) -->
+    <record id="view_account_journal_form_inherit_l10n_ve" model="ir.ui.view">
+        <field name="name">account.journal.form.inherit.l10n.ve</field>
+        <field name="model">account.journal</field>
+        <field name="inherit_id" ref="account.view_account_journal_form"/>
+        <field name="arch" type="xml">
+            
+            <!-- 1. MANTENEMOS TU INTERRUPTOR ORIGINAL DEL IGTF EN LA CABECERA -->
+            <xpath expr="//field[@name='code']" position="after">
+                <field name="apply_igtf" widget="boolean_toggle" string="Aplica IGTF (3%)"/>
+            </xpath>
+
+            <!-- 2. INYECCIÓN FISCAL EXACTA EN LA PESTAÑA AVANZADA DE TU CAPTURA -->
+            <!-- Nos metemos dentro del contenedor de grupos de la página de Ajustes Avanzados -->
+            <xpath expr="//page[@name='advanced_settings']/group" position="inside">
+                <group string="LOCALIZACIÓN FISCAL VENEZUELA" invisible="type != 'sale'" name="l10n_ve_talonario_group">
+                    <!-- Casilla para encender el control de formato libre en este diario -->
+                    <field name="is_formato_libre_journal" widget="boolean_toggle" string="Generar Número de Control"/>
+                    
+                    <!-- El selector de secuencias se hace visible si activas la casilla anterior -->
+                    <field name="sequence_formato_libre_id" 
+                           string="Secuencia Talonario Contingencia"
+                           placeholder="Seleccione la secuencia..."
+                           invisible="not is_formato_libre_journal" 
+                           required="is_formato_libre_journal"/>
+                </group>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

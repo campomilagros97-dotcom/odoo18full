@@ -1,0 +1,6 @@
+id,name,code,percentage,subtract
+islr_concept_honorarios,Honorarios Profesionales (P.Natural Residente),001,3.0,0.0
+islr_concept_fletes,Servicios de Fletes y Transporte,002,1.0,0.0
+islr_concept_publicidad,Servicios de Publicidad y Propaganda,003,3.0,0.0
+islr_concept_alquiler,Alquiler de Inmuebles,004,5.0,0.0
+islr_concept_comisiones,Comisiones Mercantiles,005,5.0,0.0

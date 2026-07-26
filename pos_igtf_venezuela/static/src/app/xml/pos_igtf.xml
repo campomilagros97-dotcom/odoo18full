@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    
+    <!-- 1. INYECCIÓN EN LA INTERFAZ DE PAGOS (PAYMENT SCREEN) -->
+    <t t-name="pos_igtf_venezuela.PaymentScreenStatus" t-inherit="point_of_sale.PaymentScreenStatus" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('payment-status-container')]" position="before">
+            <t t-if="props.order.get_igtf_amount() > 0">
+                <div class="igtf-charge d-flex justify-content-between text-muted fs-6 border-top mt-1 mb-2">
+                    <span t-esc="props.order.get_igtf_tax_name()"/>
+                    <div class="d-flex align-items-center">
+                        <span t-esc="env.utils.formatCurrency(props.order.get_igtf_amount())"/>
+                        
+                        <!-- JALAMOS LAS TASAS REALES DE TU CUSTOM_MULTICURRENCY -->
+                        <t t-set="configs" t-value="env.services.pos.models['custom_multicurrency.tasa']?.getAll() || env.services.pos.models['tasa.taller']?.getAll() || []"/>
+                        <t t-if="configs and configs.length > 0">
+                            <t t-set="rate" t-value="configs[0].tasa_bcv || configs[0].rate || 1"/>
+                            <span class="text-warning fw-bold ms-2" style="font-size: 0.85rem;">
+                                (<t t-esc="(props.order.get_igtf_amount() / rate).toFixed(2)"/> $)
+                            </span>
+                        </t>
+                    </div>
+                </div>
+            </t>
+        </xpath>
+    </t>
+
+    <!-- 2. INYECCIÓN EN EL RESUMEN DE LA ORDEN DE VENTA (ORDER WIDGET) -->
+    <t t-name="pos_igtf_venezuela.OrderWidget" t-inherit="point_of_sale.OrderWidget" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('order-summary')]" position="inside">
+            <style>
+                /* Ocultamos los renglones nativos para nuestro propio desglose ordenado de Ju Systems F.P. */
+                .order-summary .subentry, 
+                .order-summary .tax-details, 
+                .order-summary .taxes { 
+                    display: none !important; 
+                }
+            </style>
+            
+            <div id="pos_igtf_summary" t-if="env.services.pos and env.services.pos.get_order() and env.services.pos.get_order().get_igtf_amount() > 0" class="w-100 border-top mt-2 pt-2">
+                <div class="d-flex justify-content-between w-100 fs-6 text-muted px-2">
+                    <span>Subtotal</span>
+                    <span t-esc="env.utils.formatCurrency(env.services.pos.get_order().get_total_without_tax())"/>
+                </div>
+
+                <t t-foreach="env.services.pos.get_order().get_tax_details()" t-as="tax_detail" t-key="tax_detail.tax ? tax_detail.tax.id : tax_detail.name">
+                    <t t-set="detail_name" t-value="tax_detail.name || (tax_detail.tax ? tax_detail.tax.name : '') || ''"/>
+                    <t t-if="!detail_name.includes('IGTF') and !detail_name.includes('USD')">
+                        <div class="d-flex justify-content-between w-100 fs-6 text-muted px-2 mt-1">
+                            <span t-esc="tax_detail.tax ? (tax_detail.tax.description || tax_detail.tax.name) : detail_name"/>
+                            <span t-esc="env.utils.formatCurrency(tax_detail.amount)"/>
+                        </div>
+                    </t>
+                </t>
+
+                <div class="d-flex justify-content-between w-100 fs-6 fw-bold px-2 mt-2">
+                    <span class="fw-bold w-100 text-muted"><b style="color: black;">Subtotal Sin IGTF</b></span>
+                    <span class="fw-bold" style="color: black;"  t-esc="env.utils.formatCurrency(env.services.pos.get_order().get_total_with_tax() - env.services.pos.get_order().get_igtf_amount())"/>
+                </div>
+
+                <div class="d-flex justify-content-between w-100 fs-6 text-muted px-2 mt-2">
+                    <span t-esc="env.services.pos.get_order().get_igtf_tax_name()"/>
+                    <div class="d-flex align-items-center">
+                        <t t-set="configs" t-value="env.services.pos.models['custom_multicurrency.tasa']?.getAll() || env.services.pos.models['tasa.taller']?.getAll() || []"/>
+                        <t t-if="configs and configs.length > 0">
+                            <t t-set="rate" t-value="configs[0].tasa_bcv || configs[0].rate || 1"/>
+                            <span class="text-warning fw-bold ms-2" style="font-size: 0.85rem;">
+                                (<t t-esc="(env.services.pos.get_order().get_igtf_amount() / rate).toFixed(2)"/> $)
+                            </span>
+                        </t>
+                        <span t-esc="env.utils.formatCurrency(env.services.pos.get_order().get_igtf_amount())"/>
+                    </div>
+                </div>
+                <div class="d-flex justify-content-between w-100 fs-6 text-muted px-2">
+                    <span><b style="color: black;">Total a Pagar</b></span>
+                    <span class="fw-bold" style="color: black;" t-esc="env.utils.formatCurrency(env.services.pos.get_order().get_total_with_tax())"/>
+                </div>
+            </div>
+        </xpath>
+    </t>
+</templates>

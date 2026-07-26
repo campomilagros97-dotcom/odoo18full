@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- =================================================================
+         1. INYECCIÓN AUTOMÁTICA Y REUBICACIÓN AL FRENTE DE LA FACTURA (CORREGIDO)
+         ================================================================= -->
+    <record id="view_move_form_l10n_ve_libre_v3_front" model="ir.ui.view">
+        <field name="name">account.move.form.l10n.ve.libre.v3.front</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='invoice_date']" position="after">
+                <!-- Inyectamos el campo relacional oculto para evaluar las condiciones en Odoo 18 -->
+                <field name="l10n_ve_metodo_emision" invisible="1"/>
+
+                <!-- CASO A: FORMATOS LIBRES / TALONARIO DE CONTINGENCIA -->
+                <field name="nro_control" 
+                       string="Número de Control" 
+                       placeholder="00000001" 
+                       style="font-weight: bold; color: #714B67;" 
+                       force_save="1" 
+                       readonly="1"
+                       invisible="l10n_ve_metodo_emision != 'formato_libre'"/>
+
+                <field name="nro_formato_libre" 
+                       string="Nro. Formato Libre" 
+                       placeholder="FL-00000001" 
+                       style="font-weight: bold; color: #714B67;"
+                       force_save="1" 
+                       readonly="1"
+                       invisible="l10n_ve_metodo_emision != 'formato_libre'"/>
+
+                <!-- CASO B: MÁQUINA FISCAL HOMOLOGADA (SENIAT) -->
+                <!-- 👇 CORREGIDO: Ahora se oculta de forma inteligente si el panel marca formato libre 👇 -->
+                <field name="fiscal_serial_machine" 
+                       string="Serial Máquina Fiscal" 
+                       placeholder="A1234567B"
+                       readonly="1"
+                       invisible="l10n_ve_metodo_emision != 'maquina_fiscal'"
+                       style="color: #666; font-style: italic; font-weight: normal;"/>
+            </xpath>
+        </field>
+    </record>
+
+       <!-- =================================================================
+         2. EL FORMULARIO DEL PANEL PREMIUM CON EXPERIENCIA MULTI-SWITCHES (CORREGIDO)
+         ================================================================= -->
+    <record id="view_company_form_l10n_ve_panel_form" model="ir.ui.view">
+        <field name="name">res.company.form.l10n.ve.panel.form</field>
+        <field name="model">res.company</field>
+        <field name="arch" type="xml">
+            <form string="Localización Fiscal Venezuela" create="false" delete="false">
+                <header>
+                    <span class="badge rounded-pill bg-success-light" style="font-size: 14px; color: #198754; padding: 8px;">Ecosistema Fiscal SENIAT Activo</span>
+                </header>
+                <sheet>
+                    <div class="oe_title" style="margin-bottom: 25px;">
+                        <h2 style="color: #714B67; font-weight: bold;">Panel de Control Localización Venezuela</h2>
+                        <p class="text-muted">Gestione de forma visual los parámetros tributarios core e interruptores de emisión legal de su empresa.</p>
+                    </div>
+                    
+                    <!-- SECCIÓN UNIFICADA: DATOS CORPORATIVOS -->
+                    <group string="INFORMACIÓN DE IDENTIFICACIÓN CORPORATIVA">
+                        <group col="2">
+                            <field name="name" readonly="1" string="Empresa Activa"/>
+                            <field name="vat" readonly="1" string="RIF Registrado" style="font-weight: bold; color: #714B67;"/>
+                        </group>
+                    </group>
+
+                    <!-- SECCIÓN MAESTRA: CONTRIBUYENTES EN UNA SOLA LÍNEA RECTA IMPECABLE -->
+                    <!-- Al darle un grupo independiente a todo lo ancho, Odoo 18 tiene el espacio 
+                         suficiente para pintar los 4 botones redondos alineados horizontalmente en un solo hilo -->
+                    <group string="CATEGORÍA DE CONTRIBUYENTE LEGAL VENEZUELA">
+                        <field name="l10n_ve_tipo_contribuyente" string="Tipo de Contribuyente" 
+                               widget="radio" options="{'horizontal': true}" class="oe_inline" style="font-weight: bold;"/>
+                    </group>
+
+                    <!-- SECCIÓN MAESTRA DE EMISIÓN: OPERANDO DIRECTO SOBRE TU SELECTION ORIGINAL -->
+                    <!-- Quitamos los campos booleanos que te tumbaban el módulo y pasamos tu campo original l10n_ve_tipo_facturacion 
+                         a radio horizontal. Así el operador cambia de método con un clic y guarda directo en la base de datos sin fallos -->
+                    <group string="MÉTODOS DE CAJA Y FACTURACIÓN (SELECCIÓN AL FRENTE)">
+                        <group col="1">
+                            <field name="l10n_ve_tipo_facturacion" string="Método de Emisión Activo" 
+                                   widget="radio" options="{'horizontal': true}" class="oe_inline"/>
+                        </group>
+                        
+                        <!-- Tarjeta condicional para el serial de fábrica (Mantiene tus mismos estilos originales) -->
+                        <group string="CREDENCIALES DE MAQUINARIA FISCAL" invisible="l10n_ve_tipo_facturacion != 'maquina_fiscal'">
+                            <field name="l10n_ve_serial_fiscal_empresa" string="Serial de la Máquina (Fábrica)" 
+                                   placeholder="STFA000001" style="text-transform: uppercase; font-weight: bold; color: #714B67;"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ACCIÓN DE DISPARO QUE CONECTA AL BOTÓN SUPERIOR (TUYA ORIGINAL INTACTA) -->
+    <record id="action_l10n_ve_panel_config_root" model="ir.actions.server">
+        <field name="name">Localización Fiscal VE</field>
+        <field name="model_id" ref="base.model_res_company"/>
+        <field name="state">code</field>
+        <field name="code">
+            action = env.company.action_open_localizacion_ve()
+        </field>
+    </record>
+
+    <!-- =================================================================
+         3. ACCIONES DE VENTANA (TUS ORIGINALES INTACTAS)
+         ================================================================= -->
+    <record id="action_ve_unidades_tributarias" model="ir.actions.act_window"><field name="name">Unidades Tributarias (UT)</field><field name="res_model">res.currency.rate</field><field name="view_mode">list,form</field></record>
+    <record id="action_ve_categorias_fiscales" model="ir.actions.act_window"><field name="name">Categorías Fiscales SENIAT</field><field name="res_model">account.tax</field><field name="view_mode">list,form</field></record>
+    <record id="action_ve_iva_emitidos_libre_v2" model="ir.actions.act_window"><field name="name">Comprobantes de Retención (Emitidos)</field><field name="res_model">account.move</field><field name="view_mode">list,form</field><field name="domain">[('move_type', '=', 'in_invoice')]</field></record>
+    <record id="action_ve_iva_recibidos_libre_v2" model="ir.actions.act_window"><field name="name">Comprobantes de Retención (Recibidos)</field><field name="res_model">account.move</field><field name="view_mode">list,form</field><field name="domain">[('move_type', '=', 'out_invoice')]</field></record>
+    <record id="action_ve_islr_proveedores_libre_v2" model="ir.actions.act_window"><field name="name">Comprobantes de ISLR (Proveedores)</field><field name="res_model">account.move</field><field name="view_mode">list,form</field><field name="domain">[('move_type', '=', 'in_invoice')]</field></record>
+    <record id="action_ve_igtf_pos_libre_v2" model="ir.actions.act_window"><field name="name">Ventas POS e IGTF (3%)</field><field name="res_model">account.move</field><field name="view_mode">list,form</field><field name="domain">[('move_type', '=', 'out_invoice')]</field></record>
+    <record id="action_ve_libro_ventas_libre_v2" model="ir.actions.act_window"><field name="name">Libro de Ventas IVA</field><field name="res_model">account.move</field><field name="view_mode">list</field><field name="domain">[('move_type', '=', 'out_invoice')]</field></record>
+    <record id="action_ve_libro_compras_libre_v2" model="ir.actions.act_window"><field name="name">Libro de Compras IVA</field><field name="res_model">account.move</field><field name="view_mode">list</field><field name="domain">[('move_type', '=', 'in_invoice')]</field></record>
+    <record id="action_ve_tesoreria_borrador" model="ir.actions.act_window"><field name="name">Movimientos de Caja y Bancos</field><field name="res_model">account.move</field><field name="view_mode">list,form</field></record>
+
+    <!-- =================================================================
+         4. JERARQUÍA UNIFICADA DE MENÚS (TUS ORIGINALES DE LA CAPTURA)
+         ================================================================= -->
+    <menuitem id="menu_ve_matriz_fiscal_cat" name="Estructura Fiscal" parent="account.menu_finance_entries" sequence="81"/>
+    <menuitem id="sub_ve_categorias_fiscales" name="Categoría Fiscal (Impuestos)" parent="menu_ve_matriz_fiscal_cat" action="action_ve_categorias_fiscales" sequence="1"/>
+    <menuitem id="sub_ve_unidades_tributarias" name="Unidades Tributarias" parent="menu_ve_matriz_fiscal_cat" action="action_ve_unidades_tributarias" sequence="2"/>
+
+    <menuitem id="menu_ve_iva_cat_libre_v2" name="Retenciones IVA" parent="account.menu_finance_entries" sequence="82"/>
+    <menuitem id="sub_ve_iva_emitidos_v2" name="Comprobantes de Retención (Emitidos)" parent="menu_ve_iva_cat_libre_v2" action="action_ve_iva_emitidos_libre_v2" sequence="1"/>
+    <menuitem id="sub_ve_iva_recibidos_v2" name="Comprobantes de Retención (Recibidos)" parent="menu_ve_iva_cat_libre_v2" action="action_ve_iva_recibidos_libre_v2" sequence="2"/>
+    
+    <menuitem id="menu_ve_islr_cat_libre_v2" name="Retenciones ISLR" parent="account.menu_finance_entries" sequence="83"/>
+    <menuitem id="sub_ve_islr_proveedores_v2" name="Comprobantes de ISLR (Proveedores)" parent="menu_ve_islr_cat_libre_v2" action="action_ve_islr_proveedores_libre_v2" sequence="1"/>
+    
+    <menuitem id="menu_ve_pos_taxes_cat_libre_v2" name="Impuestos y Tasas (POS)" parent="account.menu_finance_entries" sequence="84"/>
+    <menuitem id="sub_ve_igtf_pos_v2" name="Ventas POS e IGTF (3%)" parent="menu_ve_pos_taxes_cat_libre_v2" action="action_ve_igtf_pos_libre_v2" sequence="1"/>
+    
+    <menuitem id="menu_ve_reports_cat_libre_v2" name="Libros y Declaraciones (SENIAT)" parent="account.menu_finance_entries" sequence="85"/>
+    <menuitem id="sub_ve_libro_ventas_v2" name="Libro de Ventas IVA" parent="menu_ve_reports_cat_libre_v2" action="action_ve_libro_ventas_libre_v2" sequence="1"/>
+    <menuitem id="sub_ve_libro_compras_v2" name="Libro de Compras IVA" parent="menu_ve_reports_cat_libre_v2" action="action_ve_libro_compras_libre_v2" sequence="2"/>
+
+    <menuitem id="menu_ve_tesoreria_operaciones" name="Tesorería" parent="account.menu_finance_entries" sequence="90"/>
+    <menuitem id="sub_ve_tesoreria_movimientos" name="Movimientos de Caja y Bancos" parent="menu_ve_tesoreria_operaciones" action="action_ve_tesoreria_borrador" sequence="1"/>
+
+    <!-- MENÚ FIJO ARRIBA ENTRE REPORTES Y CONFIGURACIÓN -->
+    <menuitem id="menu_ve_configuracion_localizacion_root" 
+              name="Localización Fiscal VE" 
+              parent="account.menu_finance" 
+              action="action_l10n_ve_panel_config_root" 
+              sequence="95"/>
+</odoo>

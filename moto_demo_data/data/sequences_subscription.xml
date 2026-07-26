@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="seq_moto_subscription" model="ir.sequence">
+        <field name="name">Suscripción SaaS</field>
+        <field name="code">moto.subscription</field>
+        <field name="prefix">SUB-</field>
+        <field name="padding">4</field>
+    </record>
+</odoo>

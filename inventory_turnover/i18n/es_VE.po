@@ -1,0 +1,172 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* inventory_turnover
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20260409\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-04-14 07:45+0000\n"
+"PO-Revision-Date: 2026-04-14 07:45+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: inventory_turnover
+#: model:ir.model.fields,field_description:inventory_turnover.field_inventory_turnover_line__avg_days_in_inventory
+msgid "Avg Days In Inventory"
+msgstr ""
+
+#. module: inventory_turnover
+#: model:ir.model.fields,field_description:inventory_turnover.field_inventory_turnover_line__avg_stock_qty
+msgid "Avg Stock Qty"
+msgstr ""
+
+#. module: inventory_turnover
+#: model:ir.model.fields,field_description:inventory_turnover.field_inventory_turnover_line__closing_qty
+msgid "Closing Qty"
+msgstr ""
+
+#. module: inventory_turnover
+#: model_terms:ir.ui.view,arch_db:inventory_turnover.view_inventory_turnover_wizard_form
+msgid "Compute"
+msgstr "Calcular"
+
+#. module: inventory_turnover
+#: model:ir.model.fields,field_description:inventory_turnover.field_inventory_turnover_line__create_uid
+#: model:ir.model.fields,field_description:inventory_turnover.field_inventory_turnover_wizard__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: inventory_turnover
+#: model:ir.model.fields,field_description:inventory_turnover.field_inventory_turnover_line__create_date
+#: model:ir.model.fields,field_description:inventory_turnover.field_inventory_turnover_wizard__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: inventory_turnover
+#: model:ir.model.fields,field_description:inventory_turnover.field_inventory_turnover_wizard__date_from
+msgid "Date From"
+msgstr ""
+
+#. module: inventory_turnover
+#: model:ir.model.fields,field_description:inventory_turnover.field_inventory_turnover_wizard__date_to
+msgid "Date To"
+msgstr ""
+
+#. module: inventory_turnover
+#: model:ir.model.fields,field_description:inventory_turnover.field_inventory_turnover_line__display_name
+#: model:ir.model.fields,field_description:inventory_turnover.field_inventory_turnover_wizard__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: inventory_turnover
+#: model:ir.model.fields,field_description:inventory_turnover.field_inventory_turnover_line__id
+#: model:ir.model.fields,field_description:inventory_turnover.field_inventory_turnover_wizard__id
+msgid "ID"
+msgstr ""
+
+#. module: inventory_turnover
+#. odoo-python
+#: code:addons/inventory_turnover/models/inventory_turnover_wizard.py:0
+#: model:ir.actions.act_window,name:inventory_turnover.action_inventory_turnover_wizard
+#: model:ir.model,name:inventory_turnover.model_inventory_turnover_wizard
+#: model:ir.ui.menu,name:inventory_turnover.menu_inventory_turnover
+#: model_terms:ir.ui.view,arch_db:inventory_turnover.view_inventory_turnover_wizard_form
+msgid "Inventory Turnover"
+msgstr "Rotacion de inventario"
+
+#. module: inventory_turnover
+#: model:ir.model,name:inventory_turnover.model_inventory_turnover_line
+msgid "Inventory Turnover Line"
+msgstr "Linea de rotacion de inventario"
+
+#. module: inventory_turnover
+#: model:ir.model.fields,field_description:inventory_turnover.field_inventory_turnover_line__is_low_rotation
+msgid "Is Low Rotation"
+msgstr ""
+
+#. module: inventory_turnover
+#: model:ir.model.fields,field_description:inventory_turnover.field_inventory_turnover_line__is_top_seller
+msgid "Is Top Seller"
+msgstr ""
+
+#. module: inventory_turnover
+#: model:ir.model.fields,field_description:inventory_turnover.field_inventory_turnover_line__write_uid
+#: model:ir.model.fields,field_description:inventory_turnover.field_inventory_turnover_wizard__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: inventory_turnover
+#: model:ir.model.fields,field_description:inventory_turnover.field_inventory_turnover_line__write_date
+#: model:ir.model.fields,field_description:inventory_turnover.field_inventory_turnover_wizard__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: inventory_turnover
+#: model:ir.model.fields,field_description:inventory_turnover.field_inventory_turnover_wizard__line_ids
+#: model_terms:ir.ui.view,arch_db:inventory_turnover.view_inventory_turnover_wizard_form
+msgid "Lines"
+msgstr "Lineas"
+
+#. module: inventory_turnover
+#: model:ir.model.fields,field_description:inventory_turnover.field_inventory_turnover_wizard__location_id
+msgid "Location"
+msgstr "Ubicacion"
+
+#. module: inventory_turnover
+#: model:ir.model.fields,field_description:inventory_turnover.field_inventory_turnover_wizard__low_turnover_threshold
+msgid "Low turnover threshold"
+msgstr "Umbral de baja rotacion"
+
+#. module: inventory_turnover
+#: model:ir.model.fields,help:inventory_turnover.field_inventory_turnover_wizard__top_n
+msgid "Number of products marked as top sellers by sales quantity."
+msgstr ""
+"Numero de productos marcados como top vendedores segun cantidad vendida."
+
+#. module: inventory_turnover
+#: model:ir.model.fields,field_description:inventory_turnover.field_inventory_turnover_line__opening_qty
+msgid "Opening Qty"
+msgstr ""
+
+#. module: inventory_turnover
+#: model:ir.model.fields,field_description:inventory_turnover.field_inventory_turnover_line__product_id
+msgid "Product"
+msgstr "Producto"
+
+#. module: inventory_turnover
+#: model:ir.model.fields,help:inventory_turnover.field_inventory_turnover_wizard__low_turnover_threshold
+msgid ""
+"Products with turnover below this threshold are flagged as low rotation."
+msgstr ""
+"Productos con rotacion por debajo de este umbral se marcan como baja "
+"rotacion."
+
+#. module: inventory_turnover
+#: model:ir.model.fields,field_description:inventory_turnover.field_inventory_turnover_line__sales_qty
+msgid "Sales Qty"
+msgstr ""
+
+#. module: inventory_turnover
+#: model:ir.model.fields,field_description:inventory_turnover.field_inventory_turnover_line__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: inventory_turnover
+#: model:ir.model.fields,field_description:inventory_turnover.field_inventory_turnover_wizard__top_n
+msgid "Top sellers"
+msgstr "Top vendedores"
+
+#. module: inventory_turnover
+#: model:ir.model.fields,field_description:inventory_turnover.field_inventory_turnover_line__turnover
+msgid "Turnover"
+msgstr ""
+
+#. module: inventory_turnover
+#: model:ir.model.fields,field_description:inventory_turnover.field_inventory_turnover_line__wizard_id
+msgid "Wizard"
+msgstr ""

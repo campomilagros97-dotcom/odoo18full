@@ -1,0 +1,3 @@
+id,acc_number,partner_id/id,bank_id/id,acc_type,pago_movil_phone,pago_movil_rif
+bank_acc_company_ves,01050011223344556677,base.main_partner,moto_demo_data.bank_mercantil,bank,+584121234567,J-12345678-0
+bank_acc_company_usd,123456789012,base.main_partner,moto_demo_data.bank_chase,bank,,

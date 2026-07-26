@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_workshop_user_role_wizard_form" model="ir.ui.view">
+        <field name="name">workshop.user.role.wizard.form</field>
+        <field name="model">workshop.user.role.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Permisos de taller">
+                <p class="text-muted">
+                    Marca los roles que deben tener los usuarios seleccionados. Los roles no marcados se quitan.
+                    Puedes combinar varios (por ejemplo asesor y mecánico).
+                </p>
+                <group>
+                    <field name="user_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                </group>
+                <group string="Roles de taller">
+                    <field name="group_manager"/>
+                    <field name="group_advisor"/>
+                    <field name="group_mechanic"/>
+                </group>
+                <footer>
+                    <button name="action_apply" type="object" string="Aplicar" class="btn-primary" data-hotkey="q"/>
+                    <button string="Cancelar" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_workshop_user_role_wizard" model="ir.actions.act_window">
+        <field name="name">Permisos de taller</field>
+        <field name="res_model">workshop.user.role.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" eval="False"/>
+    </record>
+
+    <menuitem
+        id="menu_workshop_user_roles"
+        name="Permisos de taller"
+        parent="workshop_vehicle_profile.menu_workshop_root"
+        action="workshop_vehicle_profile.action_workshop_user_role_wizard"
+        groups="workshop_vehicle_profile.group_workshop_manager,base.group_erp_manager"
+        sequence="90"
+    />
+</odoo>

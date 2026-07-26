@@ -1,0 +1,42 @@
+// Estilos premium para la interfaz de firma dividida (40% / 60%)
+.o_form_sheet {
+    max-width: 95% !important; // Ampliamos el canvas para que el 40% sea útil
+}
+
+.o_moto_sign_pad_container {
+    background: #f8f9fa;
+    border: 2px dashed #dee2e6;
+    border-radius: 12px;
+    padding: 10px;
+    transition: border-color 0.3s;
+
+    &:hover {
+        border-color: #00A09D; // Color corporativo Odoo
+    }
+
+    .o_field_signature, .o_signature, .o_web_sign_signature_container {
+        min-height: 300px;
+        width: 100%;
+        display: block;
+
+        canvas {
+            background: #ffffff !important;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            width: 100% !important;
+            min-height: 250px;
+        }
+    }
+}
+
+// Aseguramos que en pantallas grandes la proporción sea estricta
+@media (min-width: 692px) {
+    .o_moto_sign_split_view {
+        display: flex;
+    }
+}
+
+// Limpieza de estilos antiguos no funcionales
+.o_web_client {
+    --WebClient-sidebar-width: 40%; // Mantenemos por si el usuario usa el modo sidebar, pero el layout principal es por grid
+}

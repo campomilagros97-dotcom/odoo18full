@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Vehículo de Ejemplo para Taller -->
+        <record id="demo_vehicle_1" model="workshop.vehicle">
+            <field name="plate">AA123BB</field>
+            <field name="internal_code">SK001</field>
+            <field name="partner_id" ref="partner_demo_3"/>
+            <field name="brand">Suzuki</field>
+            <field name="model">GN 125</field>
+            <field name="year">2023</field>
+        </record>
+
+        <!-- Pedido de Venta de Ejemplo (Draft) -->
+        <record id="demo_sale_order_1" model="sale.order">
+            <field name="partner_id" ref="partner_demo_1"/>
+            <field name="date_order" eval="datetime.now().strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">draft</field>
+        </record>
+
+        <record id="demo_sale_order_line_1" model="sale.order.line">
+            <field name="order_id" ref="demo_sale_order_1"/>
+            <field name="product_id" ref="product_gn125_red"/>
+            <field name="product_uom_qty">1</field>
+            <field name="price_unit">75175.00</field>
+        </record>
+
+        <!-- Solicitud de Firma de Ejemplo para la Venta -->
+        <record id="demo_sign_request_1" model="moto.sign.request">
+            <field name="name">Firma de Entrega: GN 125</field>
+            <field name="partner_id" ref="partner_demo_1"/>
+            <field name="signer_name">Samuel Tovar</field>
+            <field name="signer_ci">V-12345678</field>
+            <field name="res_model">sale.order</field>
+            <field name="res_id" ref="demo_sale_order_1"/>
+            <field name="document_description">Se hace entrega de la unidad Suzuki GN 125 en perfectas condiciones...</field>
+            <field name="state">pending</field>
+        </record>
+
+        <!-- Pedido de Compra de Ejemplo (Draft) -->
+        <record id="demo_purchase_order_1" model="purchase.order">
+            <field name="partner_id" ref="partner_demo_2"/>
+            <field name="date_order" eval="datetime.now().strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="state">draft</field>
+        </record>
+
+        <record id="demo_purchase_order_line_1" model="purchase.order.line">
+            <field name="order_id" ref="demo_purchase_order_1"/>
+            <field name="product_id" ref="product_tire_pirelli_angel"/>
+            <field name="product_qty">10</field>
+            <field name="price_unit">3152.50</field>
+            <field name="product_uom" ref="uom.product_uom_unit"/>
+            <field name="date_planned" eval="datetime.now().strftime('%Y-%m-%d %H:%M:%S')"/>
+        </record>
+
+        <!-- Orden de Servicio de Taller (Draft) -->
+        <record id="demo_workshop_order_1" model="workshop.service.order">
+            <field name="vehicle_id" ref="demo_vehicle_1"/>
+            <field name="checkin_datetime" eval="datetime.now().strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="diagnosis">Cambio de aceite y revisión de batería.</field>
+            <field name="state">draft</field>
+        </record>
+
+        <record id="demo_workshop_task_1" model="workshop.service.task">
+            <field name="order_id" ref="demo_workshop_order_1"/>
+            <field name="description">Cambio de Aceite Motul 5100</field>
+            <field name="estimated_hours">0.5</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Cron: Generar facturas de suscripción -->
+    <record id="ir_cron_subscription_invoice" model="ir.cron">
+        <field name="name">Suscripciones: Generar Facturas Automáticas</field>
+        <field name="model_id" ref="moto_subscription.model_moto_subscription"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_generate_invoices()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active">True</field>
+    </record>
+
+    <!-- Cron: Revisar morosos (Kill Switch) -->
+    <record id="ir_cron_subscription_overdue" model="ir.cron">
+        <field name="name">Suscripciones: Verificar Morosos (Kill Switch)</field>
+        <field name="model_id" ref="moto_subscription.model_moto_subscription"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_check_overdue()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active">True</field>
+    </record>
+</odoo>

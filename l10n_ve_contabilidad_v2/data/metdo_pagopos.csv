@@ -1,0 +1,10 @@
+id,name,journal_id/id,company_id/id
+pos_pay_bank_national,Banco Nacional (Bs.),journal_bank_national,base.main_company
+pos_pay_usdt,Banco Usdt,journal_bank_usdt,base.main_company
+pos_pay_pago_movil,Pago Móvil (Bs.),journal_pago_movil,base.main_company
+pos_pay_pos_terminal,Punto de Venta (Bs.),journal_pos_terminal,base.main_company
+pos_pay_credit_card,Tarjetas de Débito/Crédito (Bs.),journal_credit_card,base.main_company
+pos_pay_bank_transfer,Transferencia Bancaria (Bs.),journal_bank_transfer,base.main_company
+pos_pay_zelle,Zelle / PayPal ($),journal_bank_zelle,base.main_company
+pos_pay_cash_vef,Efectivo Bolívares (Bs.),journal_cash_vef,base.main_company
+pos_pay_cash_usd,Efectivo Dólares ($),journal_cash_usd,base.main_company

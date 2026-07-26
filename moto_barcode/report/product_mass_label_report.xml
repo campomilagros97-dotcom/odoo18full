@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_product_mass_label_report" model="ir.actions.report">
+        <field name="name">Catálogo de Etiquetas (Barcode)</field>
+        <field name="model">product.template</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">moto_barcode.report_product_mass_label</field>
+        <field name="report_file">moto_barcode.report_product_mass_label</field>
+        <field name="binding_model_id" ref="product.model_product_template"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_product_mass_label">
+        <t t-call="web.html_container">
+            <t t-call="web.basic_layout">
+                <div class="page">
+                    <style>
+                        .label-container {
+                            width: 32%;
+                            display: inline-block;
+                            margin: 0.5%;
+                            border: 2px dashed #000;
+                            border-radius: 10px;
+                            padding: 15px;
+                            text-align: center;
+                            page-break-inside: avoid;
+                        }
+                    </style>
+                    <h1 class="text-center mb-4">Catálogo de Etiquetas Imprimibles</h1>
+                    <t t-foreach="docs" t-as="product">
+                        <div class="label-container">
+                            <strong style="font-size: 1.2em;"><t t-esc="product.name"/></strong><br/>
+                            <span class="text-muted" t-esc="product.default_code"/><br/>
+                            <div style="margin: 10px 0;">
+                                <t t-if="product.barcode">
+                                    <img t-att-src="'/report/barcode/?type=%s&amp;value=%s&amp;width=%s&amp;height=%s' % ('Code128', product.barcode, 600, 100)" style="max-width:100%; height:auto;" alt="Barcode"/>
+                                    <br/>
+                                    <strong><t t-esc="product.barcode"/></strong>
+                                </t>
+                                <t t-else="">
+                                    <span class="text-danger">Sin Código de Barras</span>
+                                </t>
+                            </div>
+                            <div style="font-size: 1.5em; font-weight: 900; background-color: #28a745; color: white; padding: 5px; border-radius: 5px;">
+                                <t t-esc="product.multicurrency_display"/>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

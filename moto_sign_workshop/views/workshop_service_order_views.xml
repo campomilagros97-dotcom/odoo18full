@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_workshop_service_order_form_sign" model="ir.ui.view">
+        <field name="name">workshop.service.order.form.sign</field>
+        <field name="model">workshop.service.order</field>
+        <field name="inherit_id" ref="workshop_service_order.view_workshop_service_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_request_delivery_signature" 
+                        string="Firma de Entrega" 
+                        type="object" 
+                        class="btn-primary" 
+                        icon="fa-pencil"
+                        groups="moto_sign.group_moto_sign_workshop"
+                        invisible="state not in ('done', 'delivered')"/>
+            </xpath>
+            <xpath expr="//field[@name='notes']" position="after">
+                <group string="Firma de Conformidad" invisible="not sign_request_id">
+                    <field name="sign_request_id" readonly="1"/>
+                    <field name="signature_image" widget="image" style="max-width: 250px;"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

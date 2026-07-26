@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_inventory_turnover_wizard_form" model="ir.ui.view">
+        <field name="name">inventory.turnover.wizard.form</field>
+        <field name="model">inventory.turnover.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Inventory Turnover">
+                <group>
+                    <field name="date_from"/>
+                    <field name="date_to"/>
+                    <field name="location_id"/>
+                    <field name="top_n"/>
+                    <field name="low_turnover_threshold"/>
+                </group>
+                <button name="action_compute" type="object" string="Compute" class="btn-primary"/>
+                <notebook>
+                    <page string="Lines">
+                        <field name="line_ids" nolabel="1">
+                            <list create="false" delete="false">
+                                <field name="product_id"/>
+                                <field name="sales_qty"/>
+                                <field name="opening_qty"/>
+                                <field name="closing_qty"/>
+                                <field name="avg_stock_qty"/>
+                                <field name="turnover"/>
+                                <field name="avg_days_in_inventory"/>
+                                <field name="is_low_rotation"/>
+                                <field name="is_top_seller"/>
+                            </list>
+                        </field>
+                    </page>
+                </notebook>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_inventory_turnover_wizard" model="ir.actions.act_window">
+        <field name="name">Inventory Turnover</field>
+        <field name="res_model">inventory.turnover.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+    </record>
+
+    <menuitem
+        id="menu_inventory_turnover"
+        name="Inventory Turnover"
+        parent="stock.menu_stock_root"
+        action="action_inventory_turnover_wizard"
+        groups="stock.group_stock_user"
+        sequence="27"
+    />
+</odoo>

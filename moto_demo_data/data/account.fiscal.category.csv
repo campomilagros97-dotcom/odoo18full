@@ -1,0 +1,5 @@
+id,name,code,description
+category_contribuyente_ordinario,Contribuyente Ordinario,ORD,Persona natural o jurídica que realiza el hecho imponible.
+category_contribuyente_especial,Contribuyente Especial,ESP,Sujetos pasivos calificados por el SENIAT.
+category_contribuyente_formal,Contribuyente Formal,FOR,Sujetos que realizan actividades exentas o exoneradas.
+category_no_contribuyente,No Contribuyente,NOC,Personas naturales que no realizan actividades económicas.

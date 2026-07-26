@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_barcode_scan" model="ir.ui.view">
+        <field name="name">sale.order.form.barcode.scan</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/group" position="before">
+                <div class="alert alert-info d-flex align-items-center" role="alert" style="padding: 10px; margin-bottom: 15px;" invisible="state not in ['draft', 'sent']">
+                    <div style="flex: 1;">
+                        <field name="scan_barcode" widget="focused_barcode"/>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

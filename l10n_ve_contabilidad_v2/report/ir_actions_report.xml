@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- LIBRO DE VENTAS (PDF) -->
+    <record id="action_report_libro_ventas_pdf" model="ir.actions.report">
+        <field name="name">Libro de Ventas Fiscal (SENIAT .pdf)</field>
+        <field name="model">account.move</field>
+        <field name="report_type">qweb-pdf</field>
+        <!-- 👇 CONECTADO: Vincula directo con el puente de Python corto para salvar el membrete corporativo 👇 -->
+        <field name="report_name">l10n_ve_contabilidad_v2.ventas_pdf_short</field>
+        <field name="report_file">Libro_de_Ventas_Fiscal</field>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- LIBRO DE COMPRAS (PDF) -->
+    <record id="action_report_libro_compras_pdf" model="ir.actions.report">
+        <field name="name">Libro de Compras Fiscal (SENIAT .pdf)</field>
+        <field name="model">account.move</field>
+        <field name="report_type">qweb-pdf</field>
+        <!-- 👇 CONECTADO: Vincula directo con el puente de Python corto para salvar el membrete corporativo 👇 -->
+        <field name="report_name">l10n_ve_contabilidad_v2.compras_pdf_short</field>
+        <field name="report_file">Libro_de_Compras_Fiscal</field>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- CUENTAS POR COBRAR (.XLSX) -->
+    <record id="action_report_cxc_xlsx" model="ir.actions.report">
+        <field name="name">Cuentas por Cobrar (.xlsx)</field>
+        <field name="model">reporte.contable.ve.wizard</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_name">l10n_ve_cxc_excel</field>
+        <field name="report_file">Cuentas_por_Cobrar</field>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- CUENTAS POR PAGAR (.XLSX) -->
+    <record id="action_report_cxp_xlsx" model="ir.actions.report">
+        <field name="name">Cuentas por Pagar (.xlsx)</field>
+        <field name="model">reporte.contable.ve.wizard</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_name">l10n_ve_cxp_excel</field>
+        <field name="report_file">Cuentas_por_Pagar</field>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- BALANCE DE COMPROBACIÓN (.XLSX) -->
+    <record id="action_report_balance_xlsx" model="ir.actions.report">
+        <field name="name">Balance de Comprobación (.xlsx)</field>
+        <field name="model">reporte.contable.ve.wizard</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_name">l10n_ve_balance_excel</field>
+        <field name="report_file">Balance_Comprobacion_Interno</field>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- ESTADO DE GANANCIAS Y PÉRDIDAS (.XLSX) -->
+    <record id="action_report_ganancias_perdidas_xlsx" model="ir.actions.report">
+        <field name="name">Estado de Ganancias y Pérdidas (.xlsx)</field>
+        <field name="model">reporte.contable.ve.wizard</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_name">l10n_ve_ganancias_perdidas_excel</field>
+        <field name="report_file">Ganancias_y_Perdidas</field>
+        <field name="binding_type">report</field>
+    </record>
+        <!-- PLANTILLA VISUAL PARA EL LIBRO DE VENTAS -->
+    <template id="ventas_pdf_short">
+        <t t-call="web.html_container">
+            <div class="page">
+                <h2>Libro de Ventas Fiscal (SENIAT)</h2>
+                <p>Plantilla base generada correctamente.</p>
+            </div>
+        </t>
+    </template>
+
+    <!-- PLANTILLA VISUAL PARA EL LIBRO DE COMPRAS -->
+    <template id="compras_pdf_short">
+        <t t-call="web.html_container">
+            <div class="page">
+                <h2>Libro de Compras Fiscal (SENIAT)</h2>
+                <p>Plantilla base generada correctamente.</p>
+            </div>
+        </t>
+    </template>
+
+</odoo>

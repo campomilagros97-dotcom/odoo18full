@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="product_workshop_labor_service_template" model="product.template">
+        <field name="name">Servicio de mano de obra de taller</field>
+        <field name="type">service</field>
+        <field name="list_price">0.0</field>
+        <field name="purchase_ok">0</field>
+        <field name="sale_ok">1</field>
+    </record>
+</odoo>

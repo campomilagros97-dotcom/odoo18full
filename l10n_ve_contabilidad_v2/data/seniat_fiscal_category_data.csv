@@ -1,0 +1,5 @@
+id,name,code,description
+cat_contribuyente_especial,Contribuyente Especial,E,Sujeto pasivo especial designado por el SENIAT
+cat_contribuyente_ordinario,Contribuyente Ordinario,O,Sujeto pasivo ordinario del IVA
+cat_contribuyente_formal,Contribuyente Formal,F,Sujeto pasivo que realiza exclusivamente operaciones exentas
+cat_persona_natural,Persona Natural / No Contribuyente,N,Consumidor final o persona natural sin actividad comercial

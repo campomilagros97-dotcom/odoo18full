@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- HERENCIA FISCAL BLINDADA ODOO 18 PARA EL PANEL GRIS -->
+    <record id="view_account_payment_register_form_inherit_l10n_ve" model="ir.ui.view">
+        <field name="name">account.payment.register.form.inherit.l10n.ve</field>
+        <field name="model">account.payment.register</field>
+        <field name="inherit_id" ref="account.view_account_payment_register_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group" position="after">
+                <!-- PANEL PREMIUM: EL DESGLOSE DE TU AMIGO CON FORZADO DE TEXTO V18 -->
+                <div class="card bg-light mt-3" invisible="not apply_igtf" style="border: 1px solid #714B67; border-radius: 8px;">
+                    <div class="card-body" style="padding: 15px;">
+                        <h4 style="color: #714B67; font-weight: bold; margin-bottom: 10px;">Desglose Multimoneda SENIAT</h4>
+                        <div class="row">
+                            <div class="col-6"><strong>Monto Base Contable:</strong></div>
+                            <div class="col-6 text-end">
+                                <field name="amount_bs_display" readonly="1" force_save="1"/>
+                            </div>
+                        </div>
+                        <div class="row mt-1">
+                            <div class="col-6"><strong>Equivalente Neto en Divisas:</strong></div>
+                            <div class="col-6 text-end">
+                                <field name="amount_equivalent" readonly="1" force_save="1"/>
+                            </div>
+                        </div>
+                        <div class="row mt-1" style="color: #dc3545;">
+                            <div class="col-6"><strong>Recargo IGTF SENIAT (3%):</strong></div>
+                            <div class="col-6 text-end">
+                                + <field name="igtf_amount_bs" readonly="1" force_save="1"/> Bs.
+                            </div>
+                        </div>
+                        <hr style="border-top: 2px dashed #714B67; margin: 10px 0;"/>
+                        <div class="row" style="font-size: 18px; color: #198754; font-weight: bold;">
+                            <div class="col-6">TOTAL A RECIBIR:</div>
+                            <div class="col-6 text-end" style="font-size: 20px; background-color: #e8f5e9; padding: 5px; border-radius: 4px;">
+                                <!-- El force_save obliga a Chrome a renderizar las letras verdes grandes -->
+                                <field name="total_with_igtf" readonly="1" force_save="1" options="{'no_label': True}"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

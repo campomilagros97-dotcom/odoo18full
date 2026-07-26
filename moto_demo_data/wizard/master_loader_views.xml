@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_moto_master_loader_form" model="ir.ui.view">
+        <field name="name">moto.master.loader.form</field>
+        <field name="model">moto.master.loader</field>
+        <field name="arch" type="xml">
+            <form string="Asistente de Carga Fiscal Venezuela">
+                <header>
+                    <p class="alert alert-info" role="alert" style="margin-bottom:0px;">
+                        Seleccione los maestros que desea inicializar. El sistema verificará si ya existen para evitar duplicados.
+                    </p>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Selector de Configuración Fiscal</h1>
+                    </div>
+                    <group>
+                        <group string="Finanzas e Impuestos">
+                            <field name="load_accounts" widget="boolean_toggle"/>
+                            <field name="load_journals" widget="boolean_toggle"/>
+                            <field name="load_taxes" widget="boolean_toggle"/>
+                        </group>
+                        <group string="Localización SENIAT">
+                            <field name="load_fiscal_config" widget="boolean_toggle"/>
+                            <field name="load_withholdings" widget="boolean_toggle"/>
+                        </group>
+                    </group>
+                    <hr/>
+                    <group string="Datos de Ejemplo (Opcional)">
+                        <group>
+                            <field name="load_partners" widget="boolean_toggle"/>
+                        </group>
+                        <group>
+                            <field name="load_products" widget="boolean_toggle"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="execute_load" string="Iniciar Carga" type="object" class="btn-primary" data-hotkey="q"/>
+                        <button string="Cerrar" class="btn-secondary" special="cancel" data-hotkey="z"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_moto_master_loader" model="ir.actions.act_window">
+        <field name="name">Carga de Maestros Venezuela</field>
+        <field name="res_model">moto.master.loader</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Menú en Contabilidad 
+    <menuitem id="menu_moto_master_loader_acc"
+              name="Cargas Maestros (VE)"
+              action="action_moto_master_loader"
+              parent="account.menu_finance_configuration"
+              sequence="100"/>
+    -->
+    <!-- Menú en Facturación -->
+    <menuitem id="menu_moto_master_loader_inv"
+              name="Cargas Maestros (VE)"
+              action="action_moto_master_loader"
+              parent="account.menu_finance_configuration"
+              sequence="101"/>
+</odoo>

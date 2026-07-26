@@ -1,0 +1,173 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* workshop_parts_consumption
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20260409\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-04-14 07:45+0000\n"
+"PO-Revision-Date: 2026-04-14 07:45+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: workshop_parts_consumption
+#: model_terms:ir.ui.view,arch_db:workshop_parts_consumption.view_workshop_parts_consumption_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: workshop_parts_consumption
+#: model:ir.model.fields.selection,name:workshop_parts_consumption.selection__workshop_parts_consumption_line__state__cancelled
+msgid "Cancelled"
+msgstr "Cancelado"
+
+#. module: workshop_parts_consumption
+#. odoo-python
+#: code:addons/workshop_parts_consumption/models/workshop_parts_consumption.py:0
+msgid "Cannot consume parts for delivered/cancelled orders."
+msgstr "No se pueden consumir repuestos en ordenes entregadas o canceladas."
+
+#. module: workshop_parts_consumption
+#: model:ir.model.fields,field_description:workshop_parts_consumption.field_workshop_parts_consumption_line__company_id
+msgid "Company"
+msgstr ""
+
+#. module: workshop_parts_consumption
+#: model_terms:ir.ui.view,arch_db:workshop_parts_consumption.view_workshop_parts_consumption_form
+msgid "Consume"
+msgstr "Consumir"
+
+#. module: workshop_parts_consumption
+#: model:ir.model.fields,field_description:workshop_parts_consumption.field_workshop_parts_consumption_line__consume_location_id
+msgid "Consume Location"
+msgstr "Ubicación consumo"
+
+#. module: workshop_parts_consumption
+#: model:ir.model.fields,field_description:workshop_parts_consumption.field_workshop_parts_consumption_line__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: workshop_parts_consumption
+#: model:ir.model.fields,field_description:workshop_parts_consumption.field_workshop_parts_consumption_line__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: workshop_parts_consumption
+#: model:ir.model.fields,help:workshop_parts_consumption.field_workshop_parts_consumption_line__uom_id
+msgid "Default unit of measure used for all stock operations."
+msgstr ""
+
+#. module: workshop_parts_consumption
+#: model:ir.model.fields,field_description:workshop_parts_consumption.field_workshop_parts_consumption_line__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: workshop_parts_consumption
+#: model:ir.model.fields.selection,name:workshop_parts_consumption.selection__workshop_parts_consumption_line__state__done
+#: model_terms:ir.ui.view,arch_db:workshop_parts_consumption.view_workshop_parts_consumption_search
+msgid "Done"
+msgstr "Hecho"
+
+#. module: workshop_parts_consumption
+#: model:ir.model.fields.selection,name:workshop_parts_consumption.selection__workshop_parts_consumption_line__state__draft
+#: model_terms:ir.ui.view,arch_db:workshop_parts_consumption.view_workshop_parts_consumption_search
+msgid "Draft"
+msgstr "Borrador"
+
+#. module: workshop_parts_consumption
+#: model:ir.model.fields,field_description:workshop_parts_consumption.field_workshop_parts_consumption_line__estimated_cost
+msgid "Estimated Cost"
+msgstr "Costo estimado"
+
+#. module: workshop_parts_consumption
+#: model:ir.model.fields,field_description:workshop_parts_consumption.field_workshop_parts_consumption_line__id
+msgid "ID"
+msgstr ""
+
+#. module: workshop_parts_consumption
+#: model:ir.model.fields,field_description:workshop_parts_consumption.field_workshop_parts_consumption_line__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: workshop_parts_consumption
+#: model:ir.model.fields,field_description:workshop_parts_consumption.field_workshop_parts_consumption_line__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: workshop_parts_consumption
+#. odoo-python
+#: code:addons/workshop_parts_consumption/models/workshop_parts_consumption.py:0
+msgid ""
+"Not enough stock for %(product)s in %(location)s. Available: %(available)s"
+msgstr ""
+"No hay stock suficiente para %(product)s en %(location)s. Disponible: "
+"%(available)s"
+
+#. module: workshop_parts_consumption
+#. odoo-python
+#: code:addons/workshop_parts_consumption/models/workshop_parts_consumption.py:0
+msgid "Only draft lines can be consumed."
+msgstr "Solo se pueden consumir lineas en borrador."
+
+#. module: workshop_parts_consumption
+#: model:ir.model.fields,field_description:workshop_parts_consumption.field_workshop_parts_consumption_line__order_id
+msgid "Order"
+msgstr "Orden de servicio"
+
+#. module: workshop_parts_consumption
+#: model:ir.actions.act_window,name:workshop_parts_consumption.action_workshop_parts_consumption
+#: model:ir.ui.menu,name:workshop_parts_consumption.menu_workshop_parts_consumption
+#: model_terms:ir.ui.view,arch_db:workshop_parts_consumption.view_workshop_parts_consumption_form
+msgid "Parts Consumption"
+msgstr "Consumo de repuestos"
+
+#. module: workshop_parts_consumption
+#: model:ir.model.fields,field_description:workshop_parts_consumption.field_workshop_parts_consumption_line__product_id
+msgid "Product"
+msgstr "Producto"
+
+#. module: workshop_parts_consumption
+#: model:ir.model.fields,field_description:workshop_parts_consumption.field_workshop_parts_consumption_line__quantity
+msgid "Quantity"
+msgstr "Cantidad"
+
+#. module: workshop_parts_consumption
+#. odoo-python
+#: code:addons/workshop_parts_consumption/models/workshop_parts_consumption.py:0
+msgid "Quantity must be greater than zero."
+msgstr "La cantidad debe ser mayor que cero."
+
+#. module: workshop_parts_consumption
+#: model:ir.model.fields,field_description:workshop_parts_consumption.field_workshop_parts_consumption_line__source_location_id
+msgid "Source Location"
+msgstr "Ubicación origen"
+
+#. module: workshop_parts_consumption
+#: model:ir.model.fields,field_description:workshop_parts_consumption.field_workshop_parts_consumption_line__state
+msgid "State"
+msgstr "Estado"
+
+#. module: workshop_parts_consumption
+#: model:ir.model.fields,field_description:workshop_parts_consumption.field_workshop_parts_consumption_line__stock_move_id
+msgid "Stock Move"
+msgstr "Movimiento de inventario"
+
+#. module: workshop_parts_consumption
+#: model:ir.model.fields,field_description:workshop_parts_consumption.field_workshop_parts_consumption_line__uom_id
+msgid "Unit of Measure"
+msgstr "Unidad de medida"
+
+#. module: workshop_parts_consumption
+#: model:ir.model,name:workshop_parts_consumption.model_workshop_parts_consumption_line
+msgid "Workshop Parts Consumption Line"
+msgstr "Linea de consumo de repuestos de taller"
+
+#. module: workshop_parts_consumption
+#. odoo-python
+#: code:addons/workshop_parts_consumption/models/workshop_parts_consumption.py:0
+msgid "Workshop consumption %s"
+msgstr "Consumo de taller %s"

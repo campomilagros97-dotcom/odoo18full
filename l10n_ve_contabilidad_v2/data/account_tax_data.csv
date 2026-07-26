@@ -1,0 +1,11 @@
+id,name,amount,amount_type,type_tax_use,description
+tax_iva_16_ventas,IVA 16% (Ventas 16%),16.0,percent,sale,IVA 16% Ventas
+tax_iva_16_compras,IVA 16% (Compras 16%),16.0,percent,purchase,IVA 16% Compras
+tax_iva_8_ventas,IVA 8% (Ventas 8%),8.0,percent,sale,IVA 8% Ventas
+tax_iva_8_compras,IVA 8% (Compras 8%),8.0,percent,purchase,IVA 8% Compras
+tax_iva_22_ventas,IVA 22% (Ventas Suntuario),22.0,percent,sale,IVA 22% Ventas
+tax_iva_22_compras,IVA 22% (Compras Suntuario),22.0,percent,purchase,IVA 22% Compras
+tax_iva_exento_ventas,0% EXENTO (Ventas),0.0,percent,sale,Exento Ventas
+tax_iva_exento_compras,0% EXENTO (Compras),0.0,percent,purchase,Exento Compras
+tax_igtf_3_ventas,IGTF 3% (Ventas USD),3.0,percent,sale,IGTF 3% Ventas
+tax_igtf_3_compras,IGTF 3% (Compras IGTF),3.0,percent,purchase,IGTF 3% Compras

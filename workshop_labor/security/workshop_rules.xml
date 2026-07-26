@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_workshop_labor_line_mechanic_own" model="ir.rule">
+        <field name="name">Workshop Labor: mechanic own lines</field>
+        <field name="model_id" ref="model_workshop_labor_line"/>
+        <field name="groups" eval="[(4, ref('workshop_vehicle_profile.group_workshop_mechanic'))]"/>
+        <field name="domain_force">[('mechanic_id', '=', user.id)]</field>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="1"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
+</odoo>

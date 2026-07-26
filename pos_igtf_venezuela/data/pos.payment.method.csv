@@ -1,0 +1,8 @@
+id,name,journal_id:id,company_id:id
+method_pos_efectivo_ves,Efectivo Bolívares (PdV),l10n_ve_contabilidad_v2.journal_cash_vef,base.main_company
+method_pos_efectivo_usd,Efectivo Dólares (PdV),l10n_ve_contabilidad_v2.journal_cash_usd,base.main_company
+method_pos_pago_movil,Pago Móvil (PdV),l10n_ve_contabilidad_v2.journal_pago_movil,base.main_company
+method_pos_zelle,Zelle / PayPal (PdV),l10n_ve_contabilidad_v2.journal_bank_zelle,base.main_company
+method_pos_terminal,Punto de Venta (PdV),l10n_ve_contabilidad_v2.journal_pos_terminal,base.main_company
+method_pos_tarjeta,Tarjeta de Crédito (Visa/Master),l10n_ve_contabilidad_v2.journal_credit_card,base.main_company
+method_pos_transferencia,Transferencia Bancaria,l10n_ve_contabilidad_v2.journal_bank_transfer,base.main_company

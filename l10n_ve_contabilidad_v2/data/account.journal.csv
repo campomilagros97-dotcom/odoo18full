@@ -1,0 +1,16 @@
+id,name,code,type,currency_id/id,default_account_id/code,apply_igtf,company_id/id
+journal_bank_national,Banco Nacional (Bs.),BNK,bank,base.VES,1113005,False,base.main_company
+journal_bank_usdt,Banco Usdt,BNK2,bank,base.USD,1113000001,True,base.main_company
+journal_pago_movil,Pago Móvil (Bs.),PMOV,bank,,11130008,False,base.main_company
+journal_pos_terminal,Punto de Venta (Bs.),POST,bank,base.VES,11130007,False,base.main_company
+journal_retention_islr,Retención ISLR,RTISL,bank,,1113012,False,base.main_company
+journal_retention_iva,Retención IVA 75%,RTIVA,bank,,1113011,False,base.main_company
+journal_credit_card,Tarjetas de Débito/Crédito (Bs.),TDCB,bank,,11130009,False,base.main_company
+journal_bank_transfer,Transferencia Bancaria (Bs.),TRFB,bank,,1113010,False,base.main_company
+journal_bank_zelle,Zelle / PayPal ($),ZELLE,bank,base.USD,11130006,True,base.main_company
+journal_cash_vef,Efectivo Bolívares (Bs.),CSHB,cash,base.VES,11110002,False,base.main_company
+journal_cash_usd,Efectivo Dólares ($),CSHD,cash,base.USD,11110003,True,base.main_company
+journal_caba,Traslado y acreditación de impuestos,CABA,general,,,False,base.main_company
+journal_exch,Diferencia de cambio,CAMBI,general,,,False,base.main_company
+journal_poss,Punto de venta,POSS,general,,,False,base.main_company
+journal_inventory_valuation,Valuación de inventario,STJ,general,,,False,base.main_company

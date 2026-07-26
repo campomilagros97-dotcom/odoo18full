@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!--
+        Desktop list view with row selection: Odoo shows separate "Print" and "Actions"
+        buttons (ActionMenus). Use the same CogMenu (ListCogMenu) as the unselected state
+        so Print reports appear inside the gear menu next to Export, Archive, etc.
+    -->
+    <t t-name="web.ListView" t-inherit="web.ListView" t-inherit-mode="extension">
+        <xpath expr="//t[@t-if='props.info.actionMenus']/ActionMenus" position="replace">
+            <CogMenu
+                t-if="props.info.actionMenus"
+                t-props="this.actionMenuProps"
+                hasSelectedRecords="hasSelectedRecords"
+            />
+        </xpath>
+    </t>
+</templates>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_currency_form_inherit_binance_v18" model="ir.ui.view">
+        <name>res.currency.form.inherit.binance.v18</name>
+        <model>res.currency</model>
+        <inherit_id ref="base.view_currency_form"/>
+        <arch type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="Conector de Criptomonedas (Binance)">
+                    <group>
+                        <field name="is_binance_crypto"/>
+                        <field name="binance_symbol" placeholder="Ej. USDCUSDT"/>
+                    </group>
+                </group>
+                <group string="Módulos Afectados por esta Divisa">
+                    <group>
+                        <field name="affects_accounting" string="📈 Contabilidad"/>
+                        <field name="affects_invoicing" string="🧾 Facturación"/>
+                    </group>
+                    <group>
+                        <field name="affects_sale" string="🛍️ Ventas"/>
+                        <field name="affects_pos" string="🏪 Punto de Venta (POS)"/>
+                    </group>
+                </group>
+            </xpath>
+        </arch>
+    </record>
+</odoo>

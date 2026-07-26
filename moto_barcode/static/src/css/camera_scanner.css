@@ -1,0 +1,55 @@
+/* Estilos para el Escáner de Cámara Flotante */
+.movable-scanner-popup {
+    z-index: 999999 !important; /* Prioridad máxima sobre Odoo */
+    background-color: #1a1a1a;
+    border: 3px solid #ff9640 !important; /* Borde naranja grueso para identificarlo */
+    width: 320px;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    user-select: none;
+    position: fixed !important; /* Asegurar que flote sobre todo */
+}
+
+.scanner-header {
+    background-color: #333;
+    color: white;
+    padding: 8px 12px;
+    cursor: move;
+    border-bottom: 1px solid #444;
+}
+
+.scanner-body {
+    position: relative;
+    background-color: #000;
+    min-height: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.scanner-body video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.scanner-overlay {
+    border: 2px dashed #28a745;
+    background-color: rgba(40, 167, 69, 0.1);
+    width: 70%;
+    height: 50%;
+    pointer-events: none;
+}
+
+.scanner-footer {
+    padding: 5px;
+    background-color: #222;
+    color: #888;
+    font-size: 11px;
+}
+
+.cursor-move {
+    cursor: move;
+}

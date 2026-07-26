@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_sign" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.sign</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='account']//block[@id='invoicing_settings']" position="after">
+                <block title="Firmas Digitales (Andes Moto)" id="moto_sign_settings">
+                    <setting help="Permite a los usuarios solicitar firmas digitales de confirmación de recepción en facturas de cliente.">
+                        <field name="moto_sign_invoice_active"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_sign_config_settings" model="ir.actions.act_window">
+        <field name="name">Firma Digital</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">inline</field>
+        <field name="context">{'module' : 'account'}</field>
+    </record>
+
+</odoo>

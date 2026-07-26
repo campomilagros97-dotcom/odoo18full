@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sale_channel_profitability_wizard_form" model="ir.ui.view">
+        <field name="name">sale.channel.profitability.wizard.form</field>
+        <field name="model">sale.channel.profitability.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Channel Profitability">
+                <group>
+                    <field name="date_from"/>
+                    <field name="date_to"/>
+                </group>
+                <button name="action_compute" type="object" string="Compute" class="btn-primary"/>
+                <field name="line_ids" nolabel="1">
+                    <list create="false" delete="false">
+                        <field name="sale_type"/>
+                        <field name="orders_count"/>
+                        <field name="revenue"/>
+                        <field name="estimated_cost"/>
+                        <field name="margin"/>
+                        <field name="margin_pct"/>
+                    </list>
+                </field>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_sale_channel_profitability_wizard" model="ir.actions.act_window">
+        <field name="name">Channel Profitability</field>
+        <field name="res_model">sale.channel.profitability.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+    </record>
+
+    <menuitem
+        id="menu_sale_channel_profitability"
+        name="Channel Profitability"
+        parent="stock.menu_stock_root"
+        action="action_sale_channel_profitability_wizard"
+        groups="sales_team.group_sale_salesman"
+        sequence="28"
+    />
+</odoo>

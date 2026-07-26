@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- VISTA FLOTANTE PREMIUM ASISTENTE DE CARGA NACIONAL (EL TUYO ORIGINAL INTACTO) -->
+    <record id="view_l10n_ve_initializer_wizard_form" model="ir.ui.view">
+        <field name="name">l10n_ve.initializer.wizard.form</field>
+        <field name="model">l10n_ve.initializer.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Carga de Maestros Venezuela">
+                <div class="oe_title" style="margin-bottom: 20px;">
+                    <h2 style="color: #714B67; font-weight: bold;">Carga de Maestros Venezuela</h2>
+                    <p class="text-muted">Seleccione los maestros que desea inicializar. El sistema verificará si ya existen para evitar duplicados.</p>
+                </div>
+                <div class="oe_title" style="margin-bottom: 15px;">
+                    <h3 style="color: #4c4c4c; font-size: 16px; font-weight: bold;">Selector de Configuración Fiscal</h3>
+                </div>
+                <group>
+                    <group string="FINANZAS E IMPUESTOS">
+                        <field name="load_puc" widget="boolean_toggle" string="Plan de Cuentas (PUC)"/>
+                        <field name="load_journals" widget="boolean_toggle" string="Diarios y Bancos"/>
+                        <field name="load_taxes" widget="boolean_toggle" string="Impuestos (IVA/IGTF)"/>
+                    </group>
+                    <group string="LOCALIZACIÓN SENIAT">
+                        <field name="load_ut" widget="boolean_toggle" string="Unidad Tributaria y Cat. Fiscales"/>
+                        <field name="load_islr" widget="boolean_toggle" string="Conceptos ISLR y Pct. Fiscales"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_execute_initial_load" string="Iniciar Carga" type="object" class="btn-primary" data-hotkey="q"/>
+                    <button string="Cerrar" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_l10n_ve_initializer_wizard" model="ir.actions.act_window">
+        <field name="name">Carga de Maestros Venezuela</field>
+        <field name="res_model">l10n_ve.initializer.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_sub_ve_initializer_wizard" name="Carga Maestra (Inicializador)" parent="account.menu_finance_entries" action="action_l10n_ve_initializer_wizard" sequence="99"/>
+</odoo>

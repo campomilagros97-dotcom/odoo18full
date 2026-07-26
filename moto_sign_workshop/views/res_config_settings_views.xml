@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_workshop" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.workshop</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority">42</field>
+        <field name="arch" type="xml">
+            <form string="Ajustes de Taller" class="oe_form_configuration">
+                <app data-string="Taller" string="Taller" name="workshop_service_order">
+                    <block title="Digitalización y Firmas" id="workshop_sign_settings">
+                        <setting help="Habilita la captura de firma digital para la recepción y entrega de vehículos.">
+                            <field name="moto_sign_workshop_active"/>
+                        </setting>
+                    </block>
+                </app>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_workshop_config_settings" model="ir.actions.act_window">
+        <field name="name">Firma Digital</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">inline</field>
+        <field name="context">{'module' : 'workshop_service_order'}</field>
+    </record>
+
+    <menuitem id="menu_workshop_configuration"
+              name="Configuración"
+              parent="workshop_vehicle_profile.menu_workshop_root"
+              sequence="100"/>
+
+    <menuitem id="menu_workshop_settings"
+              name="Firma Digital"
+              parent="menu_workshop_configuration"
+              action="action_workshop_config_settings"
+              sequence="0"/>
+</odoo>

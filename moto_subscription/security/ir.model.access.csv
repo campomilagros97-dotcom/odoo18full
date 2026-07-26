@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_moto_subscription_plan_manager,moto.subscription.plan.manager,model_moto_subscription_plan,account.group_account_manager,1,1,1,1
+access_moto_subscription_plan_user,moto.subscription.plan.user,model_moto_subscription_plan,base.group_user,1,0,0,0
+access_moto_subscription_manager,moto.subscription.manager,model_moto_subscription,account.group_account_manager,1,1,1,1
+access_moto_subscription_user,moto.subscription.user,model_moto_subscription,base.group_user,1,0,0,0

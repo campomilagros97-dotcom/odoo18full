@@ -1,0 +1,11 @@
+id,name,code,type,currency_id/id,default_account_id/code,apply_igtf,company_id/id
+journal_bank_national,Banco Nacional (Bs.),BNK,bank,base.VES,1113005,False,base.main_company
+journal_pago_movil,Pago Móvil (Bs.),PMOV,bank,,1113008,False,base.main_company
+journal_pos_terminal,Punto de Venta (Bs.),POST,bank,base.VES,1113007,False,base.main_company
+journal_retention_islr,Retención ISLR,RTISL,bank,,1113012,False,base.main_company
+journal_retention_iva,Retención IVA 75%,RTIVA,bank,,1113011,False,base.main_company
+journal_credit_card,Tarjetas de Débito/Crédito (Bs.),TDCB,bank,,1113009,False,base.main_company
+journal_bank_transfer,Transferencia Bancaria (Bs.),TRFB,bank,,1113010,False,base.main_company
+journal_bank_zelle,Zelle / PayPal ($),ZELLE,bank,base.USD,11130006,True,base.main_company
+journal_cash_vef,Efectivo Bolívares (Bs.),CSHB,cash,base.VES,1111002,False,base.main_company
+journal_cash_usd,Efectivo Dólares ($),CSHD,cash,base.USD,1111003,True,base.main_company

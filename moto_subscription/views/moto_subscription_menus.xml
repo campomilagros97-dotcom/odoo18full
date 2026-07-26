@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_moto_subscription_root"
+              name="Suscripciones"
+              web_icon="moto_subscription,static/description/icon.png"
+              sequence="45"/>
+
+    <menuitem id="menu_moto_subscription_main"
+              name="Gestión"
+              parent="menu_moto_subscription_root"
+              sequence="10"/>
+
+    <menuitem id="menu_moto_subscription_list"
+              name="Suscripciones"
+              parent="menu_moto_subscription_main"
+              action="action_moto_subscription"
+              sequence="10"/>
+
+    <menuitem id="menu_moto_subscription_config"
+              name="Configuración"
+              parent="menu_moto_subscription_root"
+              sequence="90"/>
+
+    <menuitem id="menu_moto_subscription_plans"
+              name="Planes"
+              parent="menu_moto_subscription_config"
+              action="action_moto_subscription_plan"
+              sequence="10"/>
+</odoo>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Secuencia estricta de 6 digitos para Facturas -->
+        <record id="seq_account_move_strict_invoice" model="ir.sequence">
+            <field name="name">Secuencia Estricta de Factura</field>
+            <field name="code">account.move.strict.invoice</field>
+            <field name="prefix"></field>
+            <field name="padding">6</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+</odoo>
